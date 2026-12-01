@@ -6,8 +6,9 @@ Werkzeuge zur SOL-Einheit Klimawandel (Geografie, 4. Klasse). Veröffentlicht ü
 |---|---|
 | `index.html` | Startseite mit allen Werkzeugen |
 | `planer/` | Planer mit Notenrechner für die Startwoche |
+| `fonts/` | Schriften der Startseite (der Planer bettet sie selbst ein) |
 
-Geplant: digitale Fassungen von «Indizien legen» (Basismodul I) und der Klimakette (Basismodul II).
+Die Startseite verlinkt ausserdem das Spiel «13 Tonnen» (eigenes Repo). Geplant: digitale Fassungen von «Indizien legen» (Basismodul I) und der Klimakette (Basismodul II).
 
 ## Wie die Dateien entstehen
 
@@ -15,7 +16,7 @@ Die Quellen liegen nicht in diesem Repo, sondern bei der Einheit. Der Planer wir
 
 ## Datenschutz
 
-Keine Anmeldung, keine Datenbank, keine fremden Server. Schriften liegen im Repo oder sind eingebettet. Eingaben speichert der Planer nur im Browser der Person, die ihn benutzt.
+Keine Anmeldung, keine Datenbank, keine fremden Server (gilt für dieses Repo; «13 Tonnen» hat ein eigenes Gruppenspiel mit Firebase). Schriften liegen im Repo oder sind eingebettet. Eingaben speichert der Planer nur im Browser der Person, die ihn benutzt.
 
 ## Lizenzen
 
