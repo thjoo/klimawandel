@@ -230,7 +230,7 @@ table.plan .dot{width:4px;align-self:stretch;border-radius:0;min-height:34px}
   <div>
     <section class="step" data-step="1">
       <h2 class="screen-only">Dein Ziel</h2>
-      <p class="sub screen-only">In dieser Einheit entscheidest du selbst, was du machst und wann. Diese Seite führt dich in sieben Schritten durch die Planung. Sie rechnet Punkte, Note und Zeit mit und lässt nichts zu, was die Spielregeln verbieten. Deine Eingaben bleiben nur in diesem Browser.</p>
+      <p class="sub screen-only">In dieser Einheit entscheidest du selbst, was du machst und wann. Diese Seite führt dich in sechs Schritten durch die Planung. Sie rechnet Punkte, Note und Zeit mit und lässt nichts zu, was die Spielregeln verbieten. Deine Eingaben bleiben nur in diesem Browser.</p>
       <div class="props">
         <label><span class="lbl">Name</span><input id="f-name" placeholder="Vorname Nachname" autocomplete="off"></label>
         <label><span class="lbl">Klasse</span><input id="f-klasse" placeholder="4a" autocomplete="off" style="min-width:80px;width:90px"></label>
@@ -280,14 +280,7 @@ table.plan .dot{width:4px;align-self:stretch;border-radius:0;min-height:34px}
       <div class="nav screen-only"></div>
     </section>
 
-    <section class="step pbreak" data-step="6">
-      <h2>Erste Schritte</h2>
-      <p class="sub">Ein Plan hilft nur, wenn du weisst, wann du anfängst. Leg deinen ersten Schritt fest und für jede Woche einen festen Zeitpunkt ausserhalb der Lektionen.</p>
-      <div id="plan"></div>
-      <div class="nav screen-only"></div>
-    </section>
-
-    <section class="step screen-only" data-step="7">
+    <section class="step screen-only" data-step="6">
       <h2>Speichern</h2>
       <p class="sub">Fertig geplant. Jetzt sicherst du deinen Plan an zwei Orten.</p>
       <div id="fin-card"></div>
@@ -1137,7 +1130,7 @@ function render(){
   const nv=VT.filter(v=>S.w[v.id]).length, nz=ZS.filter(z=>S.w[z.id]).length;
   document.getElementById("cnt-vt").textContent=`${nv} von ${CONFIG.maxVertiefungen} geplant`;
   document.getElementById("cnt-zs").textContent=`${nz} von ${CONFIG.maxZusatz} geplant`;
-  calc(); renderPanel(); markSel(); renderPlan(); save();
+  calc(); renderPanel(); markSel(); save();
 }
 function markSel(){document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===SEL))}
 
@@ -1266,29 +1259,6 @@ function items(){
   chosen().forEach(m=>{const ab=addDays(WEEKS[m.w],CONFIG.abgabeTag-1);out.push({id:m.id,titel:m.id+" · "+m.titel,w:m.w,p:m.p,h:m.h,g:m.id[0]==="T"?String(m.t):"z",ordner:m.ordner,termin:`Abgabe bis ${DAYS[ab.getDay()]} ${fmt(ab)}, ${CONFIG.abgabeZeit} Uhr, Ordner «${m.ordner}»`})});
   return out.sort((a,b)=>a.w-b.w);
 }
-function ansteht(w){
-  const out=[];
-  BM.forEach(b=>{const l=lessonOf(S.bm[b.id]);if(l&&l.w===w)out.push(`Test ${b.kurz} am ${DAYS[l.date.getDay()]} ${fmt(l.date)}`)});
-  chosen().filter(m=>m.w===w).forEach(m=>out.push(`Abgabe ${m.id}`));
-  if(CONFIG.haltepunkte.includes(w)) out.push("Haltepunkt");
-  return out;
-}
-function renderPlan(){
-  const P=document.getElementById("plan");
-  const st=S.plan._start||{};
-  const opt=v=>[["","Tag"],["1","Mo"],["2","Di"],["3","Mi"],["4","Do"],["5","Fr"],["6","Sa"],["7","So"]].map(([k,t])=>`<option value="${k}" ${String(v||"")===k?"selected":""}>${t}</option>`).join("");
-  let rows="";
-  for(let w=1;w<=CONFIG.wochen;w++){const pl=S.plan["w"+w]||{}, an=ansteht(w), x=AUS[w]||0;
-    rows+=`<tr><td><b>${weekLabel(w)}</b><div style="font-size:12.5px;color:var(--muted)">${weekRange(w)}</div></td>
-    <td style="font-size:13.5px">${an.length?esc(an.join(", ")):"–"}<div style="font-size:12.5px;color:var(--muted)">${x>0.05?"ausserhalb der Lektionen ca. "+hrs(x):"in den Lektionen machbar"}</div></td>
-    <td><select data-p="w${w}" data-f="tag">${opt(pl.tag)}</select> <input type="time" data-p="w${w}" data-f="zeit" value="${esc(pl.zeit||"")}" style="width:96px"></td>
-    <td><input data-p="w${w}" data-f="wenn" value="${esc(pl.wenn||"")}" placeholder="Wenn ich am … nach Hause komme, dann arbeite ich … an …"></td></tr>`}
-  P.innerHTML=`<div class="notfall"><div class="lbl" style="margin-bottom:6px">Mein erster Schritt in der nächsten Lektion</div><textarea data-p="_start" data-f="text" placeholder="In der nächsten Lektion lese ich … von Basismodul I und löse Auftrag …">${esc(st.text||"")}</textarea></div>
-  <table class="plan" style="margin-top:18px"><thead><tr><th style="width:15%">Woche</th><th style="width:30%">Was ansteht</th><th style="width:20%">Fester Zeitpunkt</th><th>Wenn-dann-Satz</th></tr></thead><tbody>${rows}</tbody></table>
-  <div class="notfall" style="margin-top:18px"><div class="lbl" style="margin-bottom:6px">Mein Notfallplan</div><textarea data-p="_alle" data-f="wenn" placeholder="Wenn ich wegen … nicht dazukomme, dann arbeite ich am … um … in/zu …">${esc((S.plan._alle||{}).wenn||"")}</textarea></div>
-  <p class="sub" style="margin-top:12px">Haltepunkte am Ende von Woche ${CONFIG.haltepunkte.join(", ").replace(/, (\d+)$/," und $1")}: Du zeigst der Lehrperson deinen Plan und sagst, wo du stehst.</p>`;
-  document.querySelectorAll("[data-p]").forEach(el=>{const f=()=>{const id=el.dataset.p;S.plan[id]=S.plan[id]||{};S.plan[id][el.dataset.f]=el.value;save()};el.oninput=f;el.onchange=f});
-}
 
 
 /* ===== Schritte ===== */
@@ -1303,11 +1273,10 @@ const STEPINFO=[
   ["Welche Vertiefungen machst du?",`<p>Klick auf eine Karte, um Auftrag und Kriterien zu sehen. Dann klickst du die Woche an, in der du abgibst. Ein zweiter Klick entfernt sie.</p><ul>${RULES.vt}</ul><p>Überleg dir Aufwand und Ertrag: Stufe 3 gibt am meisten Punkte, braucht aber auch am meisten Zeit pro Punkt.</p>`],
   ["Willst du ein Zusatzmodul?",`<p>Zusatzmodule sind Erlebnisse ausserhalb des Schulzimmers mit sicheren Punkten, wenn du alles erfüllst.</p><ul>${RULES.zs}</ul>`],
   ["Passt dein Plan?",`<p>Die Zeitleiste zeigt alle Termine und die Stunden pro Woche. Orange Wochen sind zu voll.</p><ul><li>Du kannst Module und Tests in der Zeitleiste mit der Maus in eine andere Woche ziehen.</li><li>Geht eine Woche nicht, wird sie beim Ziehen rot.</li></ul>`],
-  ["Wie fängst du an?",`<p>Schreib zuerst auf, was du in der nächsten Lektion als Erstes machst.</p><p>Dann legst du für jede Woche einen festen Zeitpunkt ausserhalb der Lektionen fest und schreibst ihn als Wenn-dann-Satz: «Wenn ich am Dienstag nach der Schule nach Hause komme, arbeite ich 45 Minuten an Basismodul II.» Wer das so festlegt, fängt eher wirklich an.</p><p>Dazu ein Satz für den Notfall: Was machst du, wenn etwas dazwischenkommt?</p>`],
-  ["Plan sichern",`<p>Lade das PDF herunter und leg es in OneNote ab. Die Kalenderdatei bringt Tests, Abgaben, Haltepunkte und deine festen Zeitpunkte in deinen Kalender.</p><p>Am Ende von Woche ${CONFIG.haltepunkte.join(", ").replace(/, (\d+)$/," und $1")} zeigst du der Lehrperson deinen Plan und sagst, wo du stehst.</p>`]
+  ["Plan sichern",`<p>Lade das PDF herunter und leg es in OneNote ab. Die Kalenderdatei bringt Tests, Abgaben und Haltepunkte in deinen Kalender.</p><p>Am Ende von Woche ${CONFIG.haltepunkte.join(", ").replace(/, (\d+)$/," und $1")} zeigst du der Lehrperson deinen Plan und sagst, wo du stehst.</p>`]
 ];
 
-const STEPS=["Ziel","Basismodule","Vertiefungen","Zusatzmodule","Zeitleiste","Erste Schritte","Speichern"];
+const STEPS=["Ziel","Basismodule","Vertiefungen","Zusatzmodule","Zeitleiste","Speichern"];
 let STEP=1;
 function stepBlock(n){
   if(n>=2&&!BM.every(b=>S.bm[b.id])) return "Plane zuerst alle drei Basismodul-Tests.";
@@ -1332,16 +1301,13 @@ function savePdf(btn){
   const old=btn?btn.textContent:""; if(btn){btn.textContent="PDF wird erstellt …";btn.disabled=true}
   const it=items(), pl=S.plan;
   const stats=["s-pts","s-note","s-risk","s-hrs"].map((id,i)=>`<div class="pbox"><div class="lbl">${["Punkte","Note","Wenn etwas schiefgeht","Ausserhalb der Lektionen"][i]}</div><div class="big">${document.getElementById(id).textContent}</div></div>`).join("");
-  const TG=["","Mo","Di","Mi","Do","Fr","Sa","So"];
-  let rows=""; for(let w=1;w<=CONFIG.wochen;w++){const p=pl["w"+w]||{};rows+=`<tr><td><b>${weekLabel(w)}</b> ${weekRange(w)}</td><td>${esc(ansteht(w).join(", ")||"–")}</td><td>${p.tag?TG[p.tag]+" "+(p.zeit||""):"–"}</td><td>${esc(p.wenn||"–")}</td></tr>`}
   const mods=it.filter(m=>m.g!=="bm").map(m=>{const k=KARTEN[m.id]; if(!k) return `<div class="pdf-block pbox g-bm"><span class="stripe"></span><div class="lbl">${weekLabel(m.w)} · ${m.p} Punkte</div><h3>${esc(m.titel)}</h3><div style="font-size:13px">${esc(m.termin)}</div><ul style="font-size:13px"><li>Bestanden ab 80 Prozent. Volle Punkte nur im ersten Versuch, jeder weitere minus 5.</li></ul></div>`;
     const g=m.g==="z"?"z":m.g; return `<div class="pdf-block pbox g-${g}"><div class="lbl">${weekLabel(m.w)} · ${m.p} Punkte · ca. ${hrs(m.h*CONFIG.puffer)}</div><h3>${esc(m.titel)}</h3><div style="font-size:13px;margin:2px 0 6px">${esc(m.termin)}</div><div class="lbl">Bestanden, wenn alles erfüllt ist</div><ul style="font-size:13px;margin:4px 0 8px;padding-left:18px">${li(k.bestanden)}</ul><div class="lbl">Abgabe · ${m.id}_Nachname_Vorname_ …</div><ul style="font-size:13px;margin:4px 0 8px;padding-left:18px">${li(k.abgabe)}</ul>${VORLAUF[m.id]?`<div style="font-size:13px"><b>Vorlauf:</b> ${esc(VORLAUF[m.id])}</div>`:""}</div>`}).join("");
   const el=document.createElement("div");
   el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><h1 style="font-size:30px">Klimawandel: Mein Plan</h1></div><div class="lbl">${esc(S.name||"Name")} · ${esc(S.klasse||"Klasse")} · Ziel ${noteTxt(Number(S.ziel))} · Stand ${new Date().toLocaleDateString("de-CH")}</div></div>
     <div class="pointrow" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">${stats}</div>
     <div class="timeline">${document.getElementById("timeline").innerHTML}</div>
-    <div class="pdf-block" style="margin-top:16px"><h2 style="font-size:18px">Erste Schritte</h2><p><b>Erster Schritt:</b> ${esc((pl._start||{}).text||"–")}</p><table class="plan"><thead><tr><th>Woche</th><th>Was ansteht</th><th>Fester Zeitpunkt</th><th>Wenn-dann-Satz</th></tr></thead><tbody>${rows}</tbody></table>
-    <p style="margin-top:10px"><b>Notfallplan:</b> ${esc((pl._alle||{}).wenn||"–")}</p><p class="sub">Haltepunkte mit der Lehrperson am Ende von Woche ${CONFIG.haltepunkte.join(", ")}.</p></div>
+    <p class="sub" style="margin-top:12px">Haltepunkte mit der Lehrperson am Ende von Woche ${CONFIG.haltepunkte.join(", ")}.</p>
     <div class="pdf-break"></div><h2 style="font-size:18px;margin:0 0 10px;padding-top:4px">Meine Module</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:start">${mods||`<p class="sub">Keine Vertiefungen oder Zusatzmodule geplant.</p>`}</div>`;
   el.style.cssText="position:absolute;left:0;top:0;z-index:-1;width:1060px;background:#fff;padding:4px;font-family:var(--fliess);color:var(--text)";
@@ -1377,7 +1343,6 @@ function downloadIcs(){
   BM.forEach(b=>{const l=lessonOf(S.bm[b.id]);if(l)add(b.id+"-test",icsDate(l.date,l.von),icsDate(l.date,l.bis),"Test "+b.kurz+" "+b.titel,"Mindestens 80 Prozent. Volle Punkte nur im ersten Versuch.")});
   chosen().forEach(m=>{const k=KARTEN[m.id];const d=addDays(WEEKS[m.w],CONFIG.abgabeTag-1);const [h,mi]=CONFIG.abgabeZeit.split(":").map(Number);const endT=String(h).padStart(2,"0")+":"+String(Math.min(59,mi+15)).padStart(2,"0");
     add(m.id+"-abgabe",icsDate(d,CONFIG.abgabeZeit),icsDate(d,endT),"Abgabe "+m.id+" "+m.titel+" (Ordner "+m.ordner+")","Bestanden, wenn:\n- "+k.bestanden.join("\n- ")+"\n\nAbgabe:\n- "+k.abgabe.join("\n- "))});
-  for(let w=1;w<=CONFIG.wochen;w++){const pl=S.plan["w"+w];if(pl&&pl.tag&&pl.zeit){const d=addDays(WEEKS[w],Number(pl.tag)-1);const [h,mi]=pl.zeit.split(":").map(Number);const mins=h*60+mi+Math.max(45,Math.round((AUS[w]||0)*60));const end=String(Math.floor(mins/60)%24).padStart(2,"0")+":"+String(mins%60).padStart(2,"0");add("w"+w+"-arbeit",icsDate(d,pl.zeit),icsDate(d,end),"Klimawandel: "+(ansteht(w).join(", ")||"weiterarbeiten"),(pl.wenn?pl.wenn+"\n":"")+((S.plan._alle||{}).wenn?"Notfallplan: "+S.plan._alle.wenn:""))}}
   CONFIG.haltepunkte.forEach(w=>{const d=addDays(WEEKS[w],4);add("halt"+w,icsDate(d,"08:00"),icsDate(d,"08:15"),"Haltepunkt Klimawandel","Plan zeigen: Welche Tests hast du geschrieben, was abgegeben, was kommt als Nächstes?")});
   const tz=["BEGIN:VTIMEZONE","TZID:Europe/Zurich","BEGIN:STANDARD","DTSTART:19701025T030000","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","END:STANDARD","BEGIN:DAYLIGHT","DTSTART:19700329T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","END:DAYLIGHT","END:VTIMEZONE"].join("\r\n");
   const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//KKN//Klimawandel Planer//DE","CALSCALE:GREGORIAN",tz].concat(ev).concat(["END:VCALENDAR"]).join("\r\n");
