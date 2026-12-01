@@ -6,9 +6,10 @@ Werkzeuge zur SOL-Einheit Klimawandel (Geografie, 4. Klasse). Veröffentlicht ü
 |---|---|
 | `index.html` | Startseite mit allen Werkzeugen |
 | `planer/` | Planer mit Notenrechner für die Startwoche |
+| `indizien/` | «Indizien legen» (Basismodul I): 12 Karten auf die Temperaturkurve ziehen, zwei Runden, Prüfen |
 | `fonts/` | Schriften der Startseite (der Planer bettet sie selbst ein) |
 
-Die Startseite verlinkt ausserdem das Spiel «13 Tonnen» (eigenes Repo). Geplant: digitale Fassungen von «Indizien legen» (Basismodul I) und der Klimakette (Basismodul II).
+Die Startseite verlinkt ausserdem das Spiel «13 Tonnen» (eigenes Repo). Geplant: digitale Fassung der Klimakette (Basismodul II).
 
 ## Wie die Dateien entstehen
 

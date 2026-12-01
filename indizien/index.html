@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Indizien legen</title>
+<style>
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(../fonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url(../fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:400;font-display:swap;src:url(../fonts/open-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:600;font-display:swap;src:url(../fonts/open-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inconsolata';font-weight:400;font-display:swap;src:url(../fonts/inconsolata-latin-400-normal.woff2) format('woff2')}
+/* Farben und Formen wie im Planer */
+:root{
+  --titel:"Montserrat",ui-sans-serif,sans-serif; --fliess:"Open Sans",ui-sans-serif,sans-serif; --mono:"Inconsolata",ui-monospace,monospace;
+  --text:#37352f; --muted:#787774; --line:#e9e9e7; --edge:#b9b8b3; --ink:#3d3b37; --hover:#f1f1ef; --soft:#f7f6f3;
+  --ok-bg:#edf3ec; --ok-tx:#3f7a58; --no-bg:#fdebec; --no-tx:#c4554d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--fliess);line-height:1.5;font-size:15px}
+h1,h2,h3{font-family:var(--titel);margin:0}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h3{font-size:16px;font-weight:700}
+.lbl{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 14px;max-width:820px}
+button{font:inherit;font-size:14px;border:1px solid var(--edge);background:#fff;color:var(--text);padding:6px 12px;border-radius:0;cursor:pointer}
+button:hover{background:var(--hover)}
+button.main{background:var(--ink);border-color:var(--ink);color:#fff}
+button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.top{border-bottom:1px solid var(--line)}
+.top-in{padding:14px 32px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.top a{color:var(--muted);font-family:var(--mono);font-size:12px;text-decoration:none;letter-spacing:.06em}
+.wrap{padding:20px 32px 60px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.bar .sp{flex:1}
+.callout{display:flex;gap:10px;background:var(--soft);padding:10px 14px;margin:8px 0 14px;font-size:14px;max-width:820px}
+.callout .ic{width:20px;flex:0 0 20px;height:20px;background:#e3e2de;color:#5f5e5b;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.scroller{overflow-x:auto;border:1px solid var(--edge);background:#fff}
+.board{position:relative;width:2600px;user-select:none;-webkit-user-select:none}
+.board img{display:block;width:100%;pointer-events:none}
+.pin{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink);pointer-events:none}
+.chip{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:13px;background:var(--ink);color:#fff;padding:3px 7px;cursor:grab;touch-action:none;white-space:nowrap;z-index:3}
+.chip.ok{background:var(--ok-tx)} .chip.no{background:var(--no-tx)}
+.chip.sel{outline:3px solid #f0974c}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.card{border:1px solid var(--edge);background:#fff;padding:0 12px 10px;cursor:grab;touch-action:none;min-height:96px}
+.card img{display:block;width:calc(100% + 24px);margin:0 -12px 8px;aspect-ratio:141/68;object-fit:cover;pointer-events:none;border-bottom:2px solid var(--ink)}
+.card.placed img{opacity:.45}
+.card:hover{border-color:var(--ink)}
+.card.placed{background:var(--soft)}
+.card.placed .ti{color:#9b9a97}
+.card.ok{background:var(--ok-bg)} .card.no{background:var(--no-bg)}
+.card .id{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--muted)}
+.card .ti{font-family:var(--titel);font-weight:700;font-size:15px;line-height:1.25;margin:2px 0 4px}
+.card ul{margin:0;padding-left:16px;font-size:13px}
+.card .u{font-size:12.5px;color:var(--muted);margin-top:4px}
+.card .loes{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:13px}
+.ghost{position:fixed;pointer-events:none;z-index:50;font-family:var(--mono);font-size:13px;background:var(--ink);color:#fff;padding:3px 7px;transform:translate(-50%,-50%)}
+.score{font-family:var(--titel);font-weight:800;font-size:22px}
+@media (max-width:820px){.top-in,.wrap{padding-left:16px;padding-right:16px}.board{width:1900px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><h1>Indizien legen</h1><a href="../">← KLIMAWANDEL</a></div></header>
+<div class="wrap">
+  <div class="bar">
+    <button id="r1" class="on" onclick="runde(1)">Runde 1 · raten</button>
+    <button id="r2" onclick="runde(2)">Runde 2 · korrigieren</button>
+    <span class="sp"></span>
+    <button id="pruefen" class="main" onclick="pruefen()" style="display:none">Prüfen</button>
+    <button onclick="zuruecksetzen()">Neu beginnen</button>
+  </div>
+  <div class="callout" id="hinweis"><div class="ic">i</div><div id="hinweis-t"></div></div>
+  <div class="scroller" id="scroller"><div class="board" id="board"><img src="kurve.jpg" alt="Temperaturen auf der Erde über 4.6 Milliarden Jahre, mit wechselndem Massstab"></div></div>
+  <div class="tray" id="tray"></div>
+</div>
+<script>
+const KARTEN = [{"nr": 1, "bild": [7, [0, 0, 0.65, 1]], "titel": "Gletscherschutt vom Äquator", "indizien": ["In Gesteinen, die damals am Äquator lagen, steckt Schutt, wie ihn nur Gletscher hinterlassen.", "Direkt darüber liegen dicke Kalkschichten, wie sie sonst in warmem Meer entstehen."], "ursache": "Viel Land liegt in den Tropen, die Verwitterung entzieht der Luft CO₂. Helles Eis wirft Sonnenlicht zurück, das verstärkt die Kälte.", "zeit": "Schneeball-Erde, vor 720 bis 635 Millionen Jahren", "kurve": "im grauen Bereich, kurz vor 600", "klima": "kalt", "erklaerung": "Die Kalkschichten darüber zeigen den Ausweg: Vulkan-CO₂ sammelte sich an, bis das Eis schmolz und es sehr warm wurde. Temperaturen lassen sich so weit zurück nicht genau bestimmen.", "ziel_x": 0.17, "toleranz": 0.03}, {"nr": 2, "bild": [13, null], "titel": "Gletscherschrammen in der Sahara", "indizien": ["Im Fels der Sahara finden sich Schrammen und Schutt von Gletschern.", "Viele Arten von Meerestieren sterben aus."], "ursache": "Ein Grosskontinent liegt über dem Südpol, und der CO₂-Gehalt sinkt.", "zeit": "Ende des Ordoviziums, vor rund 445 Millionen Jahren", "kurve": "Tal zwischen O und S", "klima": "kalt", "erklaerung": "Es ist eines der grössten Artensterben der Erdgeschichte. Die Sahara lag damals in der Nähe des Südpols.", "ziel_x": 0.219, "toleranz": 0.02}, {"nr": 3, "bild": [17, null], "titel": "Dicke Kohleschichten", "indizien": ["In Europa und Nordamerika liegen dicke Kohleschichten aus Resten von Bäumen und Farnen.", "Gleichzeitig hinterlassen Gletscher Spuren auf den Kontinenten im Süden."], "ursache": "Riesige Sumpfwälder binden CO₂. Ihr Holz zerfällt nicht, sondern wird mit der Zeit zu Kohle.", "zeit": "Karbon und frühes Perm, vor rund 340 bis 280 Millionen Jahren", "kurve": "tiefstes Tal zwischen C und P", "klima": "kalt", "erklaerung": "Ein grosser Teil der Kohle, die heute verbrannt wird, stammt aus dieser Zeit. Daher kommt der Name Karbon.", "ziel_x": 0.269, "toleranz": 0.02}, {"nr": 4, "bild": [19, null], "titel": "Lavadecken in Sibirien", "indizien": ["Lavaschichten, bis zu einigen Kilometern dick, bedecken in Sibirien riesige Flächen.", "Mehr als 80 Prozent der Arten im Meer sterben aus."], "ursache": "Vulkane geben über lange Zeit enorme Mengen CO₂ ab.", "zeit": "Grenze von Perm und Trias, vor rund 252 Millionen Jahren", "kurve": "steiler Anstieg zwischen P und Tr", "klima": "warm", "erklaerung": "Es ist das grösste Artensterben der Erdgeschichte. Das Meer wurde warm und saurer, an vielen Orten fehlte Sauerstoff.", "ziel_x": 0.286, "toleranz": 0.02}, {"nr": 5, "bild": [23, [0, 0.08, 0.5, 0.7]], "titel": "Das Meer überflutet die Kontinente", "indizien": ["Das Meer steht so hoch, dass es grosse Teile der Kontinente überflutet.", "An den Polen liegt kein Eis, Dinosaurier leben in der Nähe der Pole."], "ursache": "Viele Vulkane, ein hoher CO₂-Gehalt.", "zeit": "Kreide, vor rund 100 Millionen Jahren", "kurve": "Hoch im Abschnitt K", "klima": "warm", "erklaerung": "Aus dieser Zeit stammen die weissen Kreidefelsen, etwa an der Küste von Südengland. Sie bestehen aus Kalkschalen winziger Meereslebewesen.", "ziel_x": 0.338, "toleranz": 0.02}, {"nr": 6, "bild": [25, [0, 0, 1, 0.7]], "titel": "Ein Metall aus dem All", "indizien": ["Weltweit liegt in derselben Gesteinsschicht ein Metall, das auf der Erde selten, in Asteroiden aber häufig ist.", "In Mexiko liegt unter jüngeren Gesteinen ein Krater von rund 180 Kilometern.", "Die Dinosaurier sterben aus, ausser den Vögeln."], "ursache": "Ein Asteroid schlägt ein. Staub und Russ verdunkeln die Sonne, wenige Jahre lang wird es kalt.", "zeit": "vor 66 Millionen Jahren", "kurve": "Grenze zwischen K und Pal", "klima": "kurz kalt, sonst warm", "erklaerung": "Die Kälte dauerte nur wenige Jahre. In der Kurve sieht man sie nicht, weil jeder Punkt einen Durchschnitt über sehr lange Zeit zeigt.", "ziel_x": 0.348, "toleranz": 0.015}, {"nr": 7, "bild": [27, null], "titel": "Kalk löst sich auf", "indizien": ["In Bohrkernen vom Meeresboden fehlt plötzlich der helle Kalk, an seiner Stelle liegt eine rote Tonschicht.", "Im Arktischen Ozean ist das Wasser an der Oberfläche rund 23 Grad warm."], "ursache": "Riesige Mengen Kohlenstoff gelangen innerhalb weniger tausend Jahre in Luft und Meer.", "zeit": "PETM, vor 56 Millionen Jahren", "kurve": "spitze Zacke am Übergang von Pal zu Eozän", "klima": "warm", "erklaerung": "Das Meer nahm so viel CO₂ auf, dass es saurer wurde und Kalk sich auflöste. Der Kohlenstoff kam trotzdem rund zehnmal langsamer als heute.", "ziel_x": 0.372, "toleranz": 0.015}, {"nr": 8, "bild": [7, [0.4, 0, 1, 1]], "titel": "Fremde Steine am Meeresgrund", "indizien": ["Im Schlamm rings um die Antarktis liegen plötzlich Steine, die nur Eisberge so weit hinausgetragen haben können.", "Die Temperatur fällt in kurzer Zeit wie über eine Stufe."], "ursache": "Der CO₂-Gehalt sinkt. Eine Meeresströmung schliesst sich rings um die Antarktis und hält warmes Wasser fern.", "zeit": "vor rund 34 Millionen Jahren", "kurve": "Stufe nach unten zwischen Eozän und Ol", "klima": "kälter", "erklaerung": "Seither liegt auf der Antarktis Eis. Von hier an ist die Erde wieder eine Erde mit Polareis.", "ziel_x": 0.431, "toleranz": 0.015}, {"nr": 9, "bild": [31, null], "titel": "Rhythmus im Eis", "indizien": ["In Eisbohrkernen wechseln kalte und warme Abschnitte, ungefähr alle 100 000 Jahre.", "In den Alpen liegen Moränen mehrerer Gletschervorstösse."], "ursache": "Die Erdbahn gibt den Takt vor, Eis und CO₂ verstärken ihn.", "zeit": "Eiszeitalter, die letzten 800 000 Jahre", "kurve": "grosse Zacken im Pleistozän", "klima": "kalt und warm im Wechsel", "erklaerung": "Die Kaltzeiten dauerten jeweils viel länger als die Warmzeiten dazwischen.", "ziel_x": 0.745, "toleranz": 0.08}, {"nr": 10, "bild": [29, null], "titel": "Findling im Küsnachter Tobel", "indizien": ["Mitten im Küsnachter Tobel liegt ein Felsblock aus dem Glarnerland.", "Der Meeresspiegel liegt 120 Meter tiefer als heute."], "ursache": "Im Norden fällt im Sommer wenig Sonne ein, in der Luft ist wenig CO₂, die Gletscher wachsen.", "zeit": "Höhepunkt der letzten Kaltzeit, vor rund 20 000 Jahren", "kurve": "tiefster Punkt am Anfang des letzten Abschnitts", "klima": "kalt", "erklaerung": "Der Linthgletscher reichte bis in die Gegend von Baden. Er brachte den Alexanderstein nach Küsnacht.", "ziel_x": 0.83, "toleranz": 0.02}, {"nr": 11, "bild": [33, null], "titel": "Die ersten Felder", "indizien": ["Die Temperatur bleibt über Jahrtausende fast gleich.", "Menschen werden sesshaft, säen Getreide und halten Tiere."], "ursache": "Eine Warmzeit mit ungewöhnlich stabilem Klima.", "zeit": "Holozän, seit rund 11 700 Jahren", "kurve": "flacher Abschnitt im Holozän", "klima": "warm und stabil", "erklaerung": "In dieser Warmzeit entstanden Landwirtschaft, Städte und Schrift. Alles, was wir als Geschichte kennen, fällt in diesen Abschnitt.", "ziel_x": 0.95, "toleranz": 0.04}, {"nr": 12, "bild": [35, null], "titel": "Messstation auf Hawaii", "indizien": ["Eine Messstation auf dem Vulkan Mauna Loa misst jedes Jahr mehr CO₂ in der Luft, inzwischen über 420 ppm.", "Die Gletscher der Alpen verlieren jedes Jahr Eis."], "ursache": "Kohle, Öl und Gas werden verbrannt.", "zeit": "heute", "kurve": "ganz rechts, der Anstieg ganz am Schluss", "klima": "warm, rasch steigend", "erklaerung": "Was hier ganz am rechten Rand passiert, wäre auf dem Massstab ganz links nicht einmal so breit wie ein Strich.", "ziel_x": 0.99, "toleranz": 0.012}];
+const KEY = "kkn402-indizien-v1";
+let S = {runde:1, pos:{1:{},2:{}}, geprueft:false};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null"); if(x) S=Object.assign(S,x)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const board=document.getElementById("board"), tray=document.getElementById("tray");
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function p(){return S.pos[S.runde]}
+function stimmt(k){const x=p()[k.nr]; return x!=null && Math.abs(x-k.ziel_x)<=k.toleranz}
+let SEL=null;
+function render(){
+  document.getElementById("r1").classList.toggle("on",S.runde===1);
+  document.getElementById("r2").classList.toggle("on",S.runde===2);
+  document.getElementById("pruefen").style.display=S.runde===2?"":"none";
+  const gelegt=Object.keys(p()).length;
+  let h="";
+  if(S.runde===1) h=`Zieh jede Karte an die Stelle der Kurve, an die sie deiner Meinung nach gehört. Achte auf die Indizien: warm oder kalt? Raten ist erwünscht. <b>${gelegt} von 12 gelegt.</b> Mach am Schluss einen Screenshot.`;
+  else if(!S.geprueft) h=`Deine Legung aus Runde 1 ist übernommen. Verschiebe, was nach den drei Kapiteln nicht mehr stimmt, und drück dann auf Prüfen.`;
+  else {const n=KARTEN.filter(stimmt).length; h=`<span class="score">${n} von 12</span> liegen richtig. Rote Karten kannst du weiter verschieben, die Lösung steht jetzt auf jeder Karte. Beantworte danach die drei Fragen zur Kurve im OneNote.`}
+  document.getElementById("hinweis-t").innerHTML=h;
+  board.querySelectorAll(".chip,.pin").forEach(e=>e.remove());
+  const reihen={};
+  KARTEN.forEach(k=>{const x=p()[k.nr]; if(x==null) return;
+    const zeile=Object.values(reihen).filter(v=>Math.abs(v-x)<0.022).length; reihen[k.nr]=x;
+    const pin=document.createElement("div"); pin.className="pin"; pin.style.left=(x*100)+"%"; board.appendChild(pin);
+    const c=document.createElement("div"); c.className="chip"+(S.geprueft&&S.runde===2?(stimmt(k)?" ok":" no"):"")+(SEL===k.nr?" sel":"");
+    c.textContent=String(k.nr).padStart(2,"0"); c.style.left=(x*100)+"%"; c.style.top=(8+zeile*30)+"px"; c.dataset.nr=k.nr;
+    c.title=k.titel; board.appendChild(c); drag(c,k.nr)});
+  tray.innerHTML=KARTEN.map(k=>{const x=p()[k.nr], st=S.geprueft&&S.runde===2&&x!=null?(stimmt(k)?" ok":" no"):"";
+    const loes=S.geprueft&&S.runde===2?`<div class="loes"><b>${esc(k.zeit)}</b><br>${esc(k.kurve)} · ${esc(k.klima)}<br>${esc(k.erklaerung)}</div>`:"";
+    return `<div class="card${x!=null?" placed":""}${st}" data-nr="${k.nr}"><img src="bilder/${String(k.nr).padStart(2,"0")}.jpg" alt="" loading="lazy"><div class="id">INDIZ ${String(k.nr).padStart(2,"0")}${x!=null?" · gelegt":""}</div><div class="ti">${esc(k.titel)}</div><ul>${k.indizien.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="u"><b>Ursache:</b> ${esc(k.ursache)}</div>${loes}</div>`}).join("");
+  tray.querySelectorAll(".card").forEach(c=>drag(c,Number(c.dataset.nr)));
+}
+function drag(el,nr){
+  el.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined&&e.button!==0) return;
+    e.preventDefault(); SEL=nr;
+    const g=document.createElement("div"); g.className="ghost"; g.textContent=String(nr).padStart(2,"0"); document.body.appendChild(g);
+    const sc=document.getElementById("scroller");
+    const move=ev=>{g.style.left=ev.clientX+"px"; g.style.top=ev.clientY+"px";
+      const r=sc.getBoundingClientRect(); if(ev.clientY>r.top&&ev.clientY<r.bottom){if(ev.clientX>r.right-40) sc.scrollLeft+=18; if(ev.clientX<r.left+40) sc.scrollLeft-=18}};
+    move(e);
+    const up=ev=>{document.removeEventListener("pointermove",move); document.removeEventListener("pointerup",up); g.remove();
+      const r=board.getBoundingClientRect(), sr=sc.getBoundingClientRect();
+      if(ev.clientX>=sr.left&&ev.clientX<=sr.right&&ev.clientY>=sr.top&&ev.clientY<=sr.bottom){
+        p()[nr]=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width));
+      } else if(ev.clientY>sr.bottom){ delete p()[nr] }
+      save(); render()};
+    document.addEventListener("pointermove",move); document.addEventListener("pointerup",up);
+  });
+}
+function runde(n){
+  if(n===2&&S.runde===1&&!Object.keys(S.pos[2]).length) S.pos[2]=Object.assign({},S.pos[1]);
+  S.runde=n; save(); render();
+}
+function pruefen(){S.geprueft=true; save(); render()}
+function zuruecksetzen(){if(confirm("Alle Karten zurück in den Stapel?")){S={runde:1,pos:{1:{},2:{}},geprueft:false}; save(); render()}}
+render();
+</script>
+</body>
+</html>
