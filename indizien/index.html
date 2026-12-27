@@ -36,33 +36,46 @@ button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .bar .sp{flex:1}
 .callout{display:flex;gap:10px;background:var(--soft);padding:10px 14px;margin:8px 0 14px;font-size:14px;max-width:820px}
 .callout .ic{width:20px;flex:0 0 20px;height:20px;background:#e3e2de;color:#5f5e5b;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
-.scroller{overflow-x:auto;border:1px solid var(--edge);background:#fff;margin-bottom:16px}
-.board{position:relative;width:2400px;user-select:none;-webkit-user-select:none}
-.board img{display:block;width:100%;pointer-events:none}
-.feld{position:absolute;top:10.4%;height:79.3%;border:0;background:transparent;padding:0;min-width:20px;transform:translateX(-50%)}
-.feld:hover,.feld.ziel{background:rgba(120,90,170,.16)}
-.feld:focus-visible{outline:2px solid var(--ink)}
-.chip{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:12.5px;line-height:1.15;background:var(--ink);color:#fff;padding:3px 7px;white-space:nowrap;z-index:3;border:0}
-.chip:hover{background:#5f5e5b}
-.chip.ok{background:var(--ok-tx)} .chip.no{background:var(--no-tx)}
-.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.card{border:1px solid var(--edge);background:#fff;padding:0 12px 12px;display:flex;flex-direction:column}
-.card img{display:block;width:calc(100% + 24px);margin:0 -12px 10px;border-bottom:1px solid var(--ink)}
-.card.sel{outline:3px solid #a88fd0}
-.card h3{margin:0 0 4px}
-.card p{margin:0 0 10px;font-size:14px}
+h1{font-size:24px}
+.top-in{padding-top:10px;padding-bottom:10px}
+.wrap{padding-top:14px;max-width:1500px}
+.callout{max-width:none;margin:0 0 12px;padding:8px 12px}
+.kurve{background:#fff;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+@media (min-width:900px) and (min-height:680px){.kurve{position:sticky;top:0;z-index:5}}
+.scroller{overflow-x:auto;border:1px solid var(--edge);position:relative}
+.board{min-width:760px}
+.board.gross{width:2400px}
+.board img{display:block;width:100%}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:6px}
+.strip div{border:1px solid var(--line);padding:3px 5px;font-size:11.5px;line-height:1.25;min-height:46px}
+.strip b{font-family:var(--mono);display:inline-block;background:var(--ink);color:#fff;width:17px;text-align:center;margin-right:4px}
+.strip span{display:block}
+.strip .ok{color:var(--ok-tx)} .strip .no{color:var(--no-tx)}
+.cols{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.cols.zwei{grid-template-columns:minmax(0,1fr) 290px}
+.cols>div{min-width:0}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{border:1px solid var(--edge);background:#fff;padding:0 10px 10px;display:flex;flex-direction:column}
+.card.ok{border-color:var(--ok-tx);background:var(--ok-bg)} .card.no{border-color:var(--no-tx)}
+.card img{display:block;width:calc(100% + 20px);margin:0 -10px 8px;aspect-ratio:141/60;border-bottom:1px solid var(--ink)}
+.card h3{font-size:14.5px;margin:0 0 3px}
+.card p{margin:0 0 8px;font-size:13px;line-height:1.4}
 .card .unten{margin-top:auto}
-.card .lbl{display:block;margin:8px 0 4px}
-.reihe{display:flex;gap:4px;flex-wrap:wrap}
-.reihe button{padding:4px 9px;font-size:13px}
-.reihe.bst button{font-family:var(--mono);padding:4px 0;width:30px}
-textarea,select{width:100%;font:inherit;font-size:13.5px;border:1px solid var(--edge);border-radius:0;padding:6px 8px;background:#fff;color:var(--text)}
-textarea{resize:vertical;min-height:54px}
-.notiz{font-size:13px;color:var(--muted);background:var(--soft);padding:6px 8px}
-.res{margin-top:8px;padding:8px;font-size:13px}
-.res.ok{background:var(--ok-bg)} .res.no{background:var(--no-bg)}
-.score{font-family:var(--titel);font-weight:800;font-size:20px}
-@media (max-width:820px){.top-in,.wrap{padding-left:16px;padding-right:16px}.board{width:1900px}}
+.card .lbl{display:block;margin:6px 0 3px;font-size:11px}
+.reihe{display:flex;gap:3px}
+.reihe button{flex:1;min-width:0;padding:3px 0;font-size:13px}
+.reihe.bst button{font-family:var(--mono)}
+textarea{width:100%;font:inherit;font-size:13px;border:1px solid var(--edge);border-radius:0;padding:5px 7px;resize:vertical;min-height:44px;color:var(--text)}
+.klein{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.35}
+.card .res{margin-top:6px;padding-top:6px;border-top:1px solid var(--edge);font-size:12.5px;line-height:1.4}
+.urs{border:1px solid var(--edge);padding:10px 12px}
+@media (min-width:900px) and (min-height:680px){.urs{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}}
+.urs ol{list-style:none;margin:6px 0 0;padding:0}
+.urs li{display:flex;gap:8px;font-size:12.5px;line-height:1.38;padding:5px 0;border-top:1px solid var(--line)}
+.urs li b{font-family:var(--mono);flex:0 0 20px;height:20px;background:var(--ink);color:#fff;text-align:center;line-height:20px}
+.urs li.weg{color:#a3a29e} .urs li.weg b{background:#b9b8b3}
+.score{font-family:var(--titel);font-weight:800;font-size:17px}
+@media (max-width:899px){.cols.zwei{grid-template-columns:1fr}.urs{order:-1}.strip{grid-template-columns:repeat(4,1fr)}.top-in,.wrap{padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
@@ -72,53 +85,54 @@ textarea{resize:vertical;min-height:54px}
     <button id="r1" onclick="runde(1)">Runde 1 · vor dem Lesen</button>
     <button id="r2" onclick="runde(2)">Runde 2 · nach Kapitel 3</button>
     <span class="sp"></span>
+    <button id="zoom" onclick="zoom()">Kurve vergrössern</button>
     <button id="pruefen" class="main" onclick="pruefen()">Prüfen</button>
     <button onclick="neu()">Neu beginnen</button>
   </div>
   <div class="callout"><div class="ic">i</div><div id="hinweis" aria-live="polite"></div></div>
-  <div class="scroller" id="scroller"><div class="board" id="board"><img src="kurve.jpg" alt="Temperaturen auf der Erde über 4.6 Milliarden Jahre mit acht hinterlegten Feldern A bis H, der Massstab der Zeitachse wechselt"></div></div>
-  <div class="tray" id="tray"></div>
+  <div class="cols" id="cols"><div><div class="kurve" id="kurve">
+    <div class="scroller"><div class="board" id="board"><img src="kurve.jpg" alt="Temperaturen auf der Erde über 4.6 Milliarden Jahre mit acht hinterlegten Feldern A bis H, der Massstab der Zeitachse wechselt"></div></div>
+    <div class="strip" id="strip"></div>
+  </div>
+  <div class="tray" id="tray"></div></div><aside class="urs" id="urs"></aside></div>
 </div>
 <script>
-const KARTEN=[{"id": "kohle", "titel": "Farne in der Kohle", "feld": "B", "klima": "kalt", "spur": ["Im Ruhrgebiet liegen dicke Schichten aus Kohle. Darin sind Abdrücke von Farnen und Bäumen zu sehen, die in tropischen Sümpfen wuchsen."], "ursache": "Pflanzen nehmen CO₂ aus der Luft auf und versinken im Sumpf, bevor sie verrotten. Ihr Kohlenstoff fehlt danach in der Luft.", "loesung": "Diese Karte führt leicht in die Irre. Das Ruhrgebiet lag nahe am Äquator, dort war es warm und feucht. Im Mittel war die Erde aber kalt, und im Süden lagen grosse Eisschilde. Mit den Pflanzen verschwand viel CO₂ aus der Luft.", "zeit": "vor rund 340 bis 280 Mio. Jahren"}, {"id": "eiskern", "titel": "Luftblasen im Eis", "feld": "E", "klima": "kalt und warm im Wechsel", "spur": ["In der Antarktis holt ein Bohrer Eis aus über 3 Kilometern Tiefe. In den Luftblasen wechselt der Gehalt an CO₂ von unten bis oben immer wieder zwischen tief und hoch."], "ursache": "Die Erdbahn gibt den Takt vor. Albedo und CO₂ machen aus dem kleinen Anstoss eine grosse Veränderung, einmal in die eine und einmal in die andere Richtung.", "loesung": "Der Bohrkern zeigt elf Warmzeiten und dazwischen lange Kaltzeiten. Auf der Kurve sind die Warmzeiten die Spitzen in diesem Abschnitt.", "zeit": "die letzten 800 000 Jahre"}, {"id": "schutt", "titel": "Schutt und Schrammen", "feld": "A", "klima": "kalt", "spur": ["In einem alten Gestein liegen grosse und kleine Steine durcheinander, darunter ist der Fels zerkratzt. Winzige magnetische Körner im Gestein liegen fast waagrecht."], "ursache": "Viel Land liegt in den Tropen und verwittert schnell. Über Jahrmillionen verschwindet so viel CO₂ aus der Luft, dass das Eis immer weiter vorrückt.", "loesung": "Schutt und Schrammen stammen von einem Gletscher. Die waagrechten Körner zeigen, dass er in der Nähe des Äquators lag. Das ist die Schneeball-Erde. So weit zurück gibt es keine genaue Temperaturkurve, darum liegt das Feld im grauen Bereich.", "zeit": "vor 720 bis 635 Mio. Jahren"}, {"id": "korn", "titel": "Verkohlte Getreidekörner", "feld": "G", "klima": "warm und gleichmässig", "spur": ["Bei einer Ausgrabung liegen in einer Erdschicht verkohlte Körner. Sie stammen von Getreide, das Menschen gesät und geerntet haben."], "ursache": "Das Klima bleibt über Jahrtausende ziemlich gleich. Wer sät, kann damit rechnen, dass er auch ernten kann.", "loesung": "Felder, Städte und Häfen entstanden alle in der heutigen Warmzeit. Auf der Kurve ist das der flache Abschnitt ganz rechts.", "zeit": "seit rund 11 700 Jahren"}, {"id": "koralle", "titel": "Korallen in der Tiefe", "feld": "F", "klima": "kalt", "spur": ["Vor der Karibikinsel Barbados finden Forschende abgestorbene Korallen mehr als 100 Meter unter dem Meeresspiegel. Lebend kommt diese Art nur wenige Meter unter der Oberfläche vor."], "ursache": "Auf dem Land liegen riesige Eisschilde. Das Wasser, das in ihnen steckt, fehlt im Meer.", "loesung": "Korallen klingen nach Wärme, die Spur steckt aber in der Tiefe. Als sie lebten, lag der Meeresspiegel rund 120 Meter tiefer als heute. In der Karibik blieb es dabei warm genug für Korallen.", "zeit": "vor rund 20 000 Jahren"}, {"id": "rot", "titel": "Rote Schicht im weissen Kalk", "feld": "D", "klima": "sehr warm", "spur": ["Ein Bohrkern aus dem Atlantik ist fast ganz weiss von Kalkschalen. Dann folgt plötzlich eine Schicht aus rotem Ton ohne Kalk, danach wird er langsam wieder hell."], "ursache": "Vulkane bringen in wenigen Jahrtausenden sehr viel CO₂ in die Luft. Das Meer nimmt einen Teil davon auf und wird saurer.", "loesung": "Das ist das PETM. Im sauren Wasser lösten sich die Kalkschalen auf und nur der Ton blieb liegen. Auf der Kurve gehört dazu die schmale Zacke.", "zeit": "vor 56 Mio. Jahren"}, {"id": "findling", "titel": "Ein Block im Tobel", "feld": "F", "klima": "kalt", "spur": ["Im Küsnachter Tobel liegt der Alexanderstein. Sein Gestein kommt in der Umgebung nicht vor, wohl aber im Glarnerland."], "ursache": "Ein Gletscher trägt Gestein aus den Bergen bis ins Mittelland. Wenn er schmilzt, bleibt es liegen.", "loesung": "Der Linthgletscher reichte in der letzten Kaltzeit bis in die Gegend von Baden. Küsnacht lag unter dem Eis.", "zeit": "vor rund 20 000 Jahren"}, {"id": "luft", "titel": "Zwei Luftproben", "feld": "H", "klima": "warm, rasch steigend", "spur": ["In der Luft auf Hawaii sind 426 von einer Million Teilchen CO₂. In den Luftblasen im Eis der Antarktis waren es nie über 300."], "ursache": "Kohlenstoff, der Jahrmillionen im Gestein lag, wird heraufgeholt und verbrannt.", "loesung": "Der Wert von 426 ppm stammt von 2025. Auf der Kurve liegt dieses Feld ganz am rechten Rand und ist so schmal, dass man es fast übersieht.", "zeit": "heute"}], FELDER=[["A", 162, 185], ["B", 258, 279], ["C", 283, 301], ["D", 370, 382], ["E", 701, 826], ["F", 830, 850], ["G", 893, 977], ["H", 980, 986.5]], URSACHEN=["luft", "schutt", "koralle", "eiskern", "rot", "korn", "findling", "kohle"];
+const KARTEN=[{"id": "kohle", "titel": "Farne in der Kohle", "feld": "B", "klima": "kalt", "spur": ["Im Ruhrgebiet liegen dicke Schichten aus Kohle. Darin sind Abdrücke von Farnen und Bäumen zu sehen, die in tropischen Sümpfen wuchsen."], "ursache": "Pflanzen nehmen CO₂ aus der Luft auf und versinken im Sumpf, bevor sie verrotten. Ihr Kohlenstoff fehlt danach in der Luft.", "loesung": "Diese Karte führt leicht in die Irre. Das Ruhrgebiet lag nahe am Äquator, dort war es warm und feucht. Im Mittel war die Erde aber kalt, und im Süden lagen grosse Eisschilde. Mit den Pflanzen verschwand viel CO₂ aus der Luft.", "zeit": "vor rund 340 bis 280 Mio. Jahren"}, {"id": "eiskern", "titel": "Luftblasen im Eis", "feld": "E", "klima": "kalt und warm im Wechsel", "spur": ["In der Antarktis holt ein Bohrer Eis aus über 3 Kilometern Tiefe. In den Luftblasen wechselt der Gehalt an CO₂ von unten bis oben immer wieder zwischen tief und hoch."], "ursache": "Die Erdbahn gibt den Takt vor. Albedo und CO₂ machen aus dem kleinen Anstoss eine grosse Veränderung, einmal in die eine und einmal in die andere Richtung.", "loesung": "Der Bohrkern zeigt elf Warmzeiten und dazwischen lange Kaltzeiten. Auf der Kurve sind die Warmzeiten die Spitzen in diesem Abschnitt.", "zeit": "die letzten 800 000 Jahre"}, {"id": "schutt", "titel": "Schutt und Schrammen", "feld": "A", "klima": "kalt", "spur": ["In einem alten Gestein liegen grosse und kleine Steine durcheinander, darunter ist der Fels zerkratzt. Winzige magnetische Körner im Gestein liegen fast waagrecht."], "ursache": "Viel Land liegt in den Tropen und verwittert schnell. Über Jahrmillionen verschwindet so viel CO₂ aus der Luft, dass das Eis immer weiter vorrückt.", "loesung": "Schutt und Schrammen stammen von einem Gletscher. Die waagrechten Körner zeigen, dass er in der Nähe des Äquators lag. Das ist die Schneeball-Erde. So weit zurück gibt es keine genaue Temperaturkurve, darum liegt das Feld im grauen Bereich.", "zeit": "vor 720 bis 635 Mio. Jahren"}, {"id": "korn", "titel": "Verkohlte Getreidekörner", "feld": "G", "klima": "warm und gleichmässig", "spur": ["Bei einer Ausgrabung liegen in einer Erdschicht verkohlte Körner. Sie stammen von Getreide, das Menschen gesät und geerntet haben."], "ursache": "Das Klima bleibt über Jahrtausende ziemlich gleich. Wer sät, kann damit rechnen, dass er auch ernten kann.", "loesung": "Felder, Städte und Häfen entstanden alle in der heutigen Warmzeit. Auf der Kurve ist das der flache Abschnitt ganz rechts.", "zeit": "seit rund 11 700 Jahren"}, {"id": "koralle", "titel": "Korallen in der Tiefe", "feld": "F", "klima": "kalt", "spur": ["Vor der Karibikinsel Barbados finden Forschende abgestorbene Korallen mehr als 100 Meter unter dem Meeresspiegel. Lebend kommt diese Art nur wenige Meter unter der Oberfläche vor."], "ursache": "Auf dem Land liegen riesige Eisschilde. Das Wasser, das in ihnen steckt, fehlt im Meer.", "loesung": "Korallen klingen nach Wärme, die Spur steckt aber in der Tiefe. Als sie lebten, lag der Meeresspiegel rund 120 Meter tiefer als heute. In der Karibik blieb es dabei warm genug für Korallen.", "zeit": "vor rund 20 000 Jahren"}, {"id": "rot", "titel": "Rote Schicht im weissen Kalk", "feld": "D", "klima": "sehr warm", "spur": ["Ein Bohrkern aus dem Atlantik ist fast ganz weiss von Kalkschalen. Dann folgt plötzlich eine Schicht aus rotem Ton ohne Kalk, danach wird er langsam wieder hell."], "ursache": "Vulkane bringen in wenigen Jahrtausenden sehr viel CO₂ in die Luft. Das Meer nimmt einen Teil davon auf und wird saurer.", "loesung": "Das ist das PETM. Im sauren Wasser lösten sich die Kalkschalen auf und nur der Ton blieb liegen. Auf der Kurve gehört dazu die schmale Zacke.", "zeit": "vor 56 Mio. Jahren"}, {"id": "findling", "titel": "Ein Block im Tobel", "feld": "F", "klima": "kalt", "spur": ["Im Küsnachter Tobel liegt der Alexanderstein. Sein Gestein kommt in der Umgebung nicht vor, wohl aber im Glarnerland."], "ursache": "Ein Gletscher trägt Gestein aus den Bergen bis ins Mittelland. Wenn er schmilzt, bleibt es liegen.", "loesung": "Der Linthgletscher reichte in der letzten Kaltzeit bis in die Gegend von Baden. Küsnacht lag unter dem Eis.", "zeit": "vor rund 20 000 Jahren"}, {"id": "luft", "titel": "Zwei Luftproben", "feld": "H", "klima": "warm, rasch steigend", "spur": ["In der Luft auf Hawaii sind 426 von einer Million Teilchen CO₂. In den Luftblasen im Eis der Antarktis waren es nie über 300."], "ursache": "Kohlenstoff, der Jahrmillionen im Gestein lag, wird heraufgeholt und verbrannt.", "loesung": "Der Wert von 426 ppm stammt von 2025. Auf der Kurve liegt dieses Feld ganz am rechten Rand und ist so schmal, dass man es fast übersieht.", "zeit": "heute"}], FELDER=[["A"], ["B"], ["C"], ["D"], ["E"], ["F"], ["G"], ["H"]], URSACHEN=["luft", "schutt", "koralle", "eiskern", "rot", "korn", "findling", "kohle"];
 const KEY="kkn402-indizien-v2", $=i=>document.getElementById(i);
 const LEER=()=>({runde:1,klima:{},text:{},feld:{},grund:{},geprueft:false});
-let S=LEER(), SEL=null;
+let S=LEER();
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 const K=id=>KARTEN.find(k=>k.id===id), KLIMA=["kalt","warm","unsicher"];
 const fOk=k=>S.feld[k.id]===k.feld, uOk=k=>S.grund[k.id]===k.id;
+const knopf=(was,id,w,txt,tip)=>`<button class="${S[was][id]===w?"on":""}" aria-pressed="${S[was][id]===w}"${tip?` title="${esc(tip)}"`:""} onclick="setze('${was}','${id}','${w}')">${txt}</button>`;
 function render(){
-  const zwei=S.runde===2;
+  const zwei=S.runde===2, gp=zwei&&S.geprueft;
   $("r1").classList.toggle("on",!zwei); $("r2").classList.toggle("on",zwei);
-  $("pruefen").style.display=zwei?"":"none"; $("scroller").style.display=zwei?"":"none";
-  const n1=KARTEN.filter(k=>S.klima[k.id]).length;
-  $("hinweis").innerHTML=!zwei?`Zeigt die Spur eine kalte oder eine warme Zeit? Entscheide dich und schreib deine Vermutung dazu: Was ist damals passiert? <b>${n1} von 8 zugeordnet.</b> Deine Notizen bleiben in diesem Browser gespeichert, du brauchst sie in der zweiten Runde.`
-    :S.geprueft?`<span class="score">${KARTEN.filter(fOk).length} von 8</span> Karten liegen im richtigen Feld, <span class="score">${KARTEN.filter(uOk).length} von 8</span> Ursachen passen. ${KARTEN.every(k=>fOk(k)&&uOk(k))?'':'Ändere, was nicht stimmt, und prüfe noch einmal. '}Beantworte danach die drei Fragen im OneNote.`
-    :`Ordne jeder Karte ein Feld auf der Kurve und eine Ursache zu. In ein Feld gehören zwei Karten, eines bleibt leer. Du kannst den Buchstaben auf der Karte wählen oder zuerst die Karte und dann das Feld anklicken.`;
-  $("board").querySelectorAll(".feld,.chip").forEach(e=>e.remove());
-  if(zwei) FELDER.forEach(([b,x0,x1])=>{
-    const m=(x0+x1)/2, f=document.createElement("button"); f.className="feld"+(SEL?" ziel":""); f.style.left=m/10+"%"; f.style.width=(x1-x0)/10+"%"; f.dataset.b=b;
-    f.setAttribute("aria-label","Feld "+b); f.onclick=()=>{if(SEL){S.feld[SEL]=b;S.geprueft=false;SEL=null;save();render()}}; $("board").appendChild(f);
-    KARTEN.filter(k=>S.feld[k.id]===b).forEach((k,i)=>{const c=document.createElement("button"); c.className="chip"+(S.geprueft?(fOk(k)?" ok":" no"):""); c.textContent=k.titel;
-      c.style.left=m/10+"%"; c.style.top=(24+i*7+(b.charCodeAt(0)%2)*30)+"%"; if(m>940){c.style.left="auto";c.style.right=(100-Math.min(m/10+.4,99.6))+"%";c.style.transform="none"}
-      c.title="Karte anzeigen"; c.onclick=()=>{SEL=k.id;render();document.querySelector(`[data-id="${k.id}"]`).scrollIntoView({block:"center"})}; $("board").appendChild(c)})});
+  $("pruefen").style.display=$("zoom").style.display=$("kurve").style.display=$("urs").style.display=zwei?"":"none"; $("cols").classList.toggle("zwei",zwei);
+  const n1=KARTEN.filter(k=>S.klima[k.id]).length, alle=KARTEN.every(k=>fOk(k)&&uOk(k));
+  $("hinweis").innerHTML=!zwei?`Kalt oder warm? Entscheide dich bei jeder Spur und schreib dazu, was damals passiert sein könnte. <b>${n1} von 8 zugeordnet.</b> Alles bleibt in diesem Browser gespeichert.`
+    :gp?`<span class="score">${KARTEN.filter(fOk).length} von 8</span> Feldern und <span class="score">${KARTEN.filter(uOk).length} von 8</span> Ursachen stimmen. ${alle?"":"Ändere die rot umrandeten Karten und prüfe noch einmal. "}Beantworte danach die drei Fragen im OneNote.`
+    :`Wähle bei jeder Karte den Buchstaben ihres Feldes auf der Kurve und die Nummer der passenden Ursache. In ein Feld gehören zwei Karten, eines bleibt leer.`;
+  $("strip").innerHTML=FELDER.map(([b])=>`<div><b>${b}</b>${KARTEN.filter(k=>S.feld[k.id]===b).map(k=>`<span class="${gp?(fOk(k)?"ok":"no"):""}">${esc(k.titel)}</span>`).join("")}</div>`).join("");
+  $("urs").innerHTML=`<span class="lbl">Was ist passiert?</span><ol>${URSACHEN.map((u,i)=>`<li class="${Object.values(S.grund).includes(u)?"weg":""}"><b>${i+1}</b><span>${esc(K(u).ursache)}</span></li>`).join("")}</ol>`;
   $("tray").innerHTML=KARTEN.map(k=>{
     const kopf=`<img src="bilder/${k.id}.jpg" alt=""><h3>${esc(k.titel)}</h3>${k.spur.map(t=>`<p>${esc(t)}</p>`).join("")}`;
-    if(!zwei) return `<div class="card" data-id="${k.id}">${kopf}<div class="unten"><div class="reihe">${KLIMA.map(w=>`<button class="${S.klima[k.id]===w?"on":""}" aria-pressed="${S.klima[k.id]===w}" onclick="setze('klima','${k.id}','${w}')">${w}</button>`).join("")}</div>
+    if(!zwei) return `<div class="card">${kopf}<div class="unten"><div class="reihe">${KLIMA.map(w=>knopf("klima",k.id,w,w)).join("")}</div>
       <label class="lbl" for="t-${k.id}">Meine Vermutung</label><textarea id="t-${k.id}" oninput="S.text['${k.id}']=this.value;save()">${esc(S.text[k.id]||"")}</textarea></div></div>`;
-    const v=S.klima[k.id]||S.text[k.id]?`<div class="notiz">Runde 1: ${esc([S.klima[k.id],S.text[k.id]].filter(Boolean).join(", "))}</div>`:"";
-    const gut=fOk(k)&&uOk(k), res=S.geprueft?`<div class="res ${gut?"ok":"no"}">${gut?`<b>${esc(k.zeit)}, ${esc(k.klima)}</b><br>${esc(k.loesung)}`:[fOk(k)?"Das Feld stimmt.":"Das Feld stimmt noch nicht.",uOk(k)?"Die Ursache stimmt.":"Die Ursache stimmt noch nicht."].join(" ")}</div>`:"";
-    return `<div class="card${SEL===k.id?" sel":""}" data-id="${k.id}">${kopf}<div class="unten">${v}<span class="lbl">Feld auf der Kurve</span><div class="reihe bst">${FELDER.map(([b])=>`<button class="${S.feld[k.id]===b?"on":""}" aria-pressed="${S.feld[k.id]===b}" onclick="setze('feld','${k.id}','${b}')">${b}</button>`).join("")}</div>
-      <label class="lbl" for="u-${k.id}">Was ist passiert?</label><select id="u-${k.id}" onchange="setze('grund','${k.id}',this.value,1)"><option value="">Ursache wählen</option>${URSACHEN.map(u=>`<option value="${u}"${S.grund[k.id]===u?" selected":""}>${esc(K(u).ursache)}</option>`).join("")}</select>
-      ${S.grund[k.id]?`<p style="margin:6px 0 0">${esc(K(S.grund[k.id]).ursache)}</p>`:""}${res}</div></div>`}).join("");
-  $("tray").querySelectorAll(".card img,.card h3").forEach(e=>{if(zwei){e.style.cursor="pointer";e.onclick=()=>{const id=e.closest(".card").dataset.id;SEL=SEL===id?null:id;render();if(SEL)$("scroller").scrollIntoView({block:"start"})}}});
+    const v=[S.klima[k.id],S.text[k.id]].filter(Boolean).join(", "), gut=fOk(k)&&uOk(k);
+    const res=!gp?"":gut?`<div class="res"><b>${esc(k.zeit)}, ${esc(k.klima)}.</b> ${esc(k.loesung)}</div>`:`<div class="res">${fOk(k)?"":"Das Feld stimmt noch nicht. "}${uOk(k)?"":"Die Ursache stimmt noch nicht."}</div>`;
+    return `<div class="card${gp?(gut?" ok":" no"):""}">${kopf}<div class="unten">${v?`<p class="klein">Runde 1: ${esc(v)}</p>`:""}
+      <span class="lbl">Feld</span><div class="reihe bst">${FELDER.map(([b])=>knopf("feld",k.id,b,b)).join("")}</div>
+      <span class="lbl">Ursache</span><div class="reihe bst">${URSACHEN.map((u,i)=>knopf("grund",k.id,u,i+1,K(u).ursache)).join("")}</div>
+      ${S.grund[k.id]?`<p class="klein">${esc(K(S.grund[k.id]).ursache)}</p>`:""}${res}</div></div>`}).join("");
 }
-function setze(was,id,w,fest){if(!fest&&S[was][id]===w) delete S[was][id]; else S[was][id]=w; S.geprueft=false; save(); render()}
-function runde(n){S.runde=n;SEL=null;save();render()}
+function setze(was,id,w){if(S[was][id]===w) delete S[was][id]; else S[was][id]=w; S.geprueft=false; save(); render()}
+function runde(n){S.runde=n;save();render()}
 function pruefen(){S.geprueft=true;save();render();window.scrollTo(0,0)}
-function neu(){if(confirm("Alle Zuordnungen und Notizen löschen?")){S=LEER();SEL=null;save();render()}}
+function neu(){if(confirm("Alle Zuordnungen und Notizen löschen?")){S=LEER();save();render()}}
+function zoom(){const g=$("board").classList.toggle("gross");$("zoom").textContent=g?"Kurve verkleinern":"Kurve vergrössern";render()}
 render();
 </script>
 </body>
