@@ -152,13 +152,15 @@ section{margin-bottom:34px}
 .tbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:84px;margin-top:8px}
 .tbars .b{height:100%;position:relative}
 .tbars .stk{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column-reverse}
-.tbars .stk i{display:block;width:100%;flex:none}
+.tbars .stk i{display:block;width:100%;flex:none;box-shadow:inset 0 1px 0 #fff}
 .tbars .b .in{background:#d6e1ec}
-.tbars .b .tst{background:#bdbbb5}
+.tbars .b .tst{background:#b3b1ab}
+.tbars .b .pln{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;font-style:normal;color:var(--ink);letter-spacing:.02em}
+.tbars .b .bmz{background:#cccac4}
 .tbars .b .out{background:#f6dcc0}
 .tbars .b .out.hot{background:#efc192}
 .tlab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:center;margin-top:3px}
-.leg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:6px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:0;margin-right:5px;vertical-align:-1px;position:relative}
 .timeline .drag{cursor:grab}
 .timeline .drag:active{cursor:grabbing}
@@ -252,7 +254,7 @@ table.plan .dot{width:4px;align-self:stretch;border-radius:0;min-height:34px}
     </section>
 
     <section class="step screen-only" data-step="2">
-      <div class="sechd"><h2>Basismodule</h2><span class="counter">Pflicht · alle bestanden bis Ende Woche 7</span></div>
+      <div class="sechd"><h2>Basismodule</h2><span class="counter">Pflicht · alle bestanden bis Ende Woche 8 · Tests ab Woche 3</span></div>
       <p class="sub">Klick auf die Lektion, in der du den Test schreibst. Volle Punkte gibt es nur im ersten Versuch, jeder weitere Versuch kostet 5 Punkte.</p>
       <div class="bmgrid" id="g-bm"></div>
       <div class="nav screen-only"></div>
@@ -722,31 +724,52 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 /* ===== Einstellungen der Lehrperson ===== */
 const CONFIG = {
   provisorisch: true,                 // Hinweis oben anzeigen, solange die Daten nicht stimmen
-  startwoche: "2027-01-11",           // Montag der Startwoche (Woche 0)
+  startwoche: "2027-01-11",           // Montag von Woche 1
   ferienWochen: [],                   // Montage von Ferienwochen dazwischen, z.B. ["2027-02-08","2027-02-15"]
   lektionen: [                        // Lektionen pro Woche, in denen ein BM-Test möglich ist (1=Mo ... 5=Fr)
     {tag: 2, von: "10:15", bis: "11:00"},
     {tag: 5, von: "08:00", bis: "08:45"}
   ],
   abgabeTag: 7, abgabeZeit: "20:00",  // Abgabe der Woche: Sonntag 20 Uhr
-  bmLetzteWoche: 7,                   // letzte Woche für einen Test
-  bmBestandenWoche: 7,                // bis Ende dieser Woche alle bestanden, sonst in der Freizeit nachholen
+  ersteWoche: 3,                      // Wochen davor sind Startwochen: keine Tests, keine Abgaben
+  bmLetzteWoche: 8,                   // letzte Woche für einen Test
+  bmBestandenWoche: 8,                // bis Ende dieser Woche alle bestanden, sonst in der Freizeit nachholen
   bmReihenfolge: true,                // BM I vor II vor III
-  wochen: 7,                          // bis Ende dieser Woche ist alles abgeschlossen
+  wochen: 8,                          // bis Ende dieser Woche ist alles abgeschlossen
   maxVertiefungen: 3, maxZusatz: 2,
   stufenAbstand: 2,                   // nächste Stufe frühestens so viele Wochen später
   vtAbstand: 2,                       // Vertiefungen im Abstand von mindestens so vielen Wochen
   puffer: 1,                          // 1 = mit den Richtwerten rechnen, ohne Aufschlag
   vieleStunden: 3,                    // ab so vielen Stunden ausserhalb der Lektionen pro Woche Warnung
   lektionMinuten: 45,                 // Länge einer Lektion
-  lektionenStartwoche: 1,             // Lektionen in der Startwoche, die zum Arbeiten bleiben (die andere ist Planung)
+  lektionenStartwoche: 1,             // Lektionen in Woche 1, die zum Arbeiten bleiben: die erste ist Planung
   planerLink: ""                      // wird im Skript angegeben, hier nur zur Kontrolle
 };
 const KARTEN = {
+ "T1S1": {
+  "titel": "Welt 2100 im Simulator, Geschichte umschreiben",
+  "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach, prüfst, was ihre Geschichte behauptet und schreibst sie um.",
+  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Klimasimulator En-ROADS, Vorlage «S1 Szenario»",
+  "punkte": 5,
+  "abgabe": [
+   "…_Szenario.pdf: die ausgefüllte Vorlage mit Tabelle, Temperatur 2100, Link, Screenshot und falschem Satz mit Beleg",
+   "im selben PDF: neuer Absatz, korrigierter Satz, verworfene Regler, Screenshot und Link des neuen Szenarios",
+   "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
+  ],
+  "bestanden": [
+   "Jede Entscheidung der Geschichte ist einem passenden Regler zugeordnet.",
+   "Link, Screenshot und Temperatur passen zusammen.",
+   "Der falsche Satz ist gefunden und mit Zahl oder Screenshot belegt.",
+   "Du hast einen oder zwei Regler zusätzlich verändert.",
+   "Der neue Absatz passt zu diesen Änderungen und hat 150 bis 200 Wörter.",
+   "Der falsche Satz ist durch einen richtigen ersetzt."
+  ]
+ },
  "T1S2": {
   "titel": "Radiobeitrag mit Interview",
   "ziel": "Du produzierst einen Radiobeitrag, der einen Auszug aus einem Magazin-Bericht zusammenfasst, eine Person dazu befragt und ihre Antworten mit Fakten einordnet.",
-  "rahmen": "10 Punkte · 90 bis 120 Minuten · allein oder zu zweit · Material: Auszug aus «Überhitzung: Die Erwärmung der Meere», Das Magazin N°43, 26. Oktober 2024, Seiten 11, 12 und 15",
+  "rahmen": "10 Punkte · 90 bis 120 Minuten · allein oder zu zweit · Auszug aus «Überhitzung: Die Erwärmung der Meere», Das Magazin N°43, 26. Oktober 2024",
+  "punkte": 10,
   "abgabe": [
    "…_Beitrag.mp3: der geschnittene Beitrag",
    "…_Interview.m4a: das ganze Interview, ungeschnitten",
@@ -755,64 +778,82 @@ const KARTEN = {
   ],
   "bestanden": [
    "Die Frage ist offen und keine Wissensfrage.",
-   "Die Zusammenfassung trifft die Kernaussage, mit mindestens zwei Zahlen mit Einheit aus dem Auszug.",
-   "Mindestens zwei Ausschnitte aus dem Interview, das ganze Interview liegt bei.",
-   "Die Einordnung bezieht sich auf die Antworten und erklärt mindestens einen Mechanismus.",
+   "Die Zusammenfassung trifft die Kernaussage des Auszugs, mit mindestens zwei Zahlen mit Einheit.",
+   "Mindestens zwei Ausschnitte aus dem Interview kommen vor, das ganze Interview liegt bei.",
+   "Die Einordnung bezieht sich auf die Antworten der befragten Person und erklärt mindestens einen Mechanismus aus dem Auszug.",
    "Ein Ausblick ist vorhanden.",
-   "Mindestens drei Fachbegriffe sind korrekt verwendet, zum Beispiel Wärmespeicher, thermische Ausdehnung, marine Hitzewelle.",
+   "Mindestens drei Fachbegriffe aus dem Auszug sind korrekt verwendet.",
    "Der Beitrag ist verständlich, sauber geschnitten und hält die Länge ein."
-  ],
-  "spur": "ganzes Interview, ungeschnitten"
+  ]
  },
  "T1S3": {
   "titel": "Lokalreportage mit Zeitzeug:in",
   "ziel": "Du recherchierst eine Veränderung durch den Klimawandel an einem Ort in deiner Nähe und erzählst sie als Reportage.",
   "rahmen": "15 Punkte · 150 bis 180 Minuten plus Weg · allein oder zu zweit · Audio 4 bis 5 Minuten oder Text 600 bis 800 Wörter",
+  "punkte": 15,
   "abgabe": [
-   "…_Interview.m4a: Rohaufnahme",
+   "…_Interview.m4a: das ganze Interview, ungeschnitten",
    "…_Foto1.jpg bis …_Foto3.jpg, eines davon mit dir",
    "…_Reportage.mp3 oder …_Reportage.pdf",
    "…_Quellen.pdf: Messdaten und Quellen",
    "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
   ],
   "bestanden": [
-   "Die Rohaufnahme und drei eigene Fotos liegen bei, auf einem bist du zu sehen.",
+   "Die ungeschnittene Aufnahme des Interviews und drei eigene Fotos liegen bei, auf einem bist du zu sehen.",
    "Mindestens eine Beobachtung vor Ort kommt vor, die weder im Interview noch in den Daten steht.",
-   "Alle drei Quellen kommen vor und werden verglichen.",
+   "Interview, eigene Beobachtung und Messdaten kommen alle vor und werden verglichen.",
    "Die Messdaten stehen mit Zahl und Einheit da und sind korrekt eingeordnet.",
-   "Mindestens ein Mechanismus ist erklärt.",
+   "Du erklärst mindestens einen Mechanismus, also die Kette von Ursache und Wirkung hinter der Veränderung. Ein Beispiel: Die Winter sind wärmer geworden, darum kühlt der See weniger stark aus und die Bucht friert nicht mehr zu.",
    "Der Unterschied zwischen Wetter (eine einzelne Erinnerung) und Klima (eine lange Messreihe) ist erkennbar.",
    "Die Reportage ist klar aufgebaut, die Person kommt selbst zu Wort, die Länge ist eingehalten."
-  ],
-  "spur": "ganzes Interview, drei Fotos vom Ort"
+  ]
  },
- "T2S2": {
-  "titel": "Experiment aus dem Klimakoffer",
-  "ziel": "Du prüfst einen Mechanismus des Klimawandels mit einem Experiment und dokumentierst es so, dass jemand anderes es wiederholen könnte.",
-  "rahmen": "10 Punkte · 90 bis 120 Minuten · allein bis zu dritt · Das Experiment gibt die Lehrperson vor, das Material bekommst du bei ihr.",
+ "T2S1": {
+  "titel": "Welt 2100 im Simulator, Hebeltest",
+  "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach, prüfst, was ihre Geschichte behauptet und misst, welche Entscheidung am meisten bewirkt.",
+  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Klimasimulator En-ROADS, Vorlage «S1 Szenario»",
+  "punkte": 5,
   "abgabe": [
-   "…_Video.mp4",
-   "…_Messtabelle.jpg (von Hand) und …_Messgeraet.jpg",
-   "…_Forschungsskript.pdf",
+   "…_Szenario.pdf: die ausgefüllte Vorlage mit Tabelle, Temperatur 2100, Link, Screenshot und falschem Satz mit Beleg",
+   "im selben PDF: Hebeltest mit der Temperatur nach jedem Schritt, Rangfolge und die zwei Erklärungen",
    "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
   ],
   "bestanden": [
-   "Die Vorhersage steht im Video vor der Messung.",
-   "Die Variablen sind klar: Was wird verändert, was bleibt gleich, was wird gemessen?",
-   "Die Messdaten sind dokumentiert, das Ergebnis steht mit Zahl und Einheit da.",
-   "Ergebnis und Vorhersage sind verglichen.",
-   "Der Bezug zum Klimawandel ist hergestellt und du sagst, wo der Versuch als Modell der Atmosphäre hinkt.",
-   "Mindestens eine Fehlerquelle ist genannt.",
-   "Das Video ist verständlich und gut hörbar."
+   "Jede Entscheidung der Geschichte ist einem passenden Regler zugeordnet.",
+   "Link, Screenshot und Temperatur passen zusammen.",
+   "Der falsche Satz ist gefunden und mit Zahl oder Screenshot belegt.",
+   "Im Hebeltest steht zu jedem Regler der Tabelle eine Temperatur.",
+   "Die Erklärungen zur stärksten und zur schwächsten Entscheidung sind fachlich richtig."
+  ]
+ },
+ "T2S2": {
+  "titel": "Experiment aus dem Klimakoffer",
+  "ziel": "Du prüfst mit einem Experiment, wie CO₂ auf Wärmestrahlung wirkt und dokumentierst es so, dass jemand anderes es wiederholen könnte.",
+  "rahmen": "10 Punkte · 90 bis 120 Minuten · allein oder zu zweit · LMU-Klimakoffer, Aktivität 5 «Die Wirkung von Treibhausgasen», Vorlage «T2-S2 Forschungsskript»",
+  "punkte": 10,
+  "abgabe": [
+   "…_Video.mp4",
+   "…_Forschungsskript.pdf: von Hand ausgefüllt, fotografiert oder gescannt",
+   "…_Aufbau.jpg: Foto vom Aufbau mit der Anzeige des Thermometers",
+   "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
   ],
-  "spur": "Messtabelle von Hand, Foto des Messgeräts"
+  "bestanden": [
+   "Die Vorhersage wird im Video vor der Messung gezeigt.",
+   "Die Variablen sind klar: Was wird verändert, was bleibt gleich, was wird gemessen?",
+   "Die Messwerte sind von Hand notiert, das Ergebnis steht mit Zahl und Einheit da.",
+   "Ergebnis und Vorhersage sind verglichen.",
+   "Du stellst den Bezug zum Klimawandel her und sagst, wo die Röhre als Modell der Atmosphäre hinkt.",
+   "Mindestens eine Fehlerquelle deiner Messung ist genannt.",
+   "Das Video ist verständlich, gut hörbar und das Bild ist scharf."
+  ]
  },
  "T2S3": {
   "titel": "«War das der Klimawandel?» Extremwerte auswerten",
-  "ziel": "Du prüfst mit einer echten Messreihe von MeteoSchweiz, ob ein Wetterextrem in der Schweiz häufiger geworden ist.",
-  "rahmen": "15 Punkte · 120 bis 180 Minuten · allein · Station und Indikator bekommst du per Los, zum Beispiel Hitzetage in Lugano, Frosttage in Davos oder Starkniederschlag in Zürich-Fluntern. Die Anleitung zum Herunterladen steht im OneNote.",
+  "ziel": "Du prüfst mit einer echten Messreihe von MeteoSchweiz, ob extreme Jahre in der Schweiz häufiger geworden sind.",
+  "rahmen": "15 Punkte · 120 bis 180 Minuten · allein · Messreihe von MeteoSchweiz, Excel-Vorlage «T2-S3 Daten», Anleitung «T2-S3 Daten herunterladen»",
+  "punkte": 15,
   "abgabe": [
-   "…_Daten.xlsx mit Versionsverlauf",
+   "…_Daten.xlsx: die Vorlage mit deinen Daten, dem Diagramm und den Berechnungen",
    "…_Auswertung.pdf: Hypothese, Diagramm, Berechnungen, Text",
    "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
   ],
@@ -822,15 +863,34 @@ const KARTEN = {
    "Mittelwerte und Häufigkeit der Extremjahre sind korrekt, der Schwellenwert ist begründet.",
    "Der Befund steht mit Zahlen da, der Mechanismus ist korrekt.",
    "Der Unterschied zwischen einem einzelnen Ereignis und einem Trend ist erklärt.",
-   "Mindestens eine Grenze ist genannt.",
-   "Der Versionsverlauf zeigt, wie die Auswertung Schritt für Schritt entstanden ist."
+   "Mindestens eine Grenze der Auswertung ist genannt.",
+   "Der Versionsverlauf der Excel-Datei zeigt, dass die Auswertung Schritt für Schritt entstanden ist."
+  ]
+ },
+ "T3S1": {
+  "titel": "Welt 2100 im Simulator, verhandeln",
+  "ziel": "Ihr baut zwei erfundene Welten aus dem Jahr 2100 im Klimasimulator nach, prüft, was ihre Geschichten behaupten und verhandelt eine gemeinsame Welt.",
+  "rahmen": "5 Punkte · 60 bis 90 Minuten · zu zweit · Klimasimulator En-ROADS, Vorlagen «S1 Szenario» und «T3-S1 Protokoll»",
+  "punkte": 5,
+  "abgabe": [
+   "…_Szenario.pdf: beide ausgefüllten Vorlagen, je mit Tabelle, Temperatur 2100, Link, Screenshot und falschem Satz mit Beleg",
+   "im selben PDF: Vergleich der zwei Welten, Protokoll, Screenshot und Link des gemeinsamen Szenarios",
+   "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
   ],
-  "spur": "Excel-Datei mit Versionsverlauf"
+  "bestanden": [
+   "Jede Entscheidung der Geschichte ist einem passenden Regler zugeordnet.",
+   "Link, Screenshot und Temperatur passen zusammen.",
+   "Der falsche Satz ist gefunden und mit Zahl oder Screenshot belegt.",
+   "Der Vergleich der zwei Welten nennt Zahlen.",
+   "Im Protokoll stehen mindestens vier Vorschläge mit Begründung.",
+   "Das gemeinsame Szenario hat höchstens vier Änderungen."
+  ]
  },
  "T3S2": {
   "titel": "Problem vor Ort lösen",
-  "ziel": "Ihr belegt ein klimarelevantes Problem an eurer Schule oder in eurem Wohnort und entwickelt drei Lösungen, die ihr auf Wirkung, Kosten und Umsetzbarkeit prüft.",
-  "rahmen": "10 Punkte · 90 bis 120 Minuten · zu zweit · Vorlage «T3-S2 Vorlage» im Abgabeordner",
+  "ziel": "Ihr belegt ein Problem an eurer Schule oder in eurem Wohnort, das mit dem Klima zu tun hat und entwickelt drei Lösungen, die ihr auf Wirkung, Kosten und Umsetzbarkeit prüft.",
+  "rahmen": "10 Punkte · 90 bis 120 Minuten · zu zweit · Vorlage «T3-S2 Problem vor Ort» im Abgabeordner",
+  "punkte": 10,
   "abgabe": [
    "…_Vorlage.pdf: die ausgefüllte Vorlage",
    "…_Foto1.jpg bis …_Foto3.jpg vom Ort",
@@ -841,17 +901,17 @@ const KARTEN = {
   "bestanden": [
    "Das Problem vor Ort ist mit drei eigenen Fotos und einer Zählung oder Messung belegt.",
    "Die Art ist richtig zugeordnet und begründet.",
-   "Der Klimabezug nennt einen Mechanismus.",
-   "Drei Vorschläge mit allen Feldern, jede Einschätzung ist begründet.",
-   "Das Feld «Die andere Seite» ist sinnvoll ausgefüllt.",
-   "Zwei Quellen, eine davon zu Gemeinde oder Kanton."
-  ],
-  "spur": "drei Fotos vom Ort, Zählung von Hand, Plakat"
+   "Der Klimabezug erklärt die Kette von Ursache und Wirkung.",
+   "Zu jeder der drei Lösungen stehen Wirkung, Kosten, Umsetzbarkeit und eine Nebenwirkung, jede Einschätzung hat einen Grund.",
+   "Das Feld «Vermeiden und Anpassen» ist sinnvoll ausgefüllt.",
+   "Zwei Quellen liegen vor: eine dazu, was Schule, Gemeinde oder Kanton schon tun und eine dazu, ob die beste Lösung anderswo funktioniert."
+  ]
  },
  "T3S3": {
   "titel": "«Wer bezahlt?» Klima-Arena",
   "ziel": "Ihr diskutiert in verteilten Rollen einen echten Schweizer Fall zur Klimagerechtigkeit: Wer verursacht, wer leidet, wer bezahlt?",
-  "rahmen": "15 Punkte · 120 bis 180 Minuten · zu viert, notfalls zu dritt · Faktenblatt der Lehrperson mit Emissionen pro Kopf und historisch",
+  "rahmen": "15 Punkte · 120 bis 180 Minuten · zu viert, notfalls zu dritt · Faktenblatt der Lehrperson",
+  "punkte": 15,
   "abgabe": [
    "…_Video.mp4: ungeschnitten",
    "…_Stichwortkarten.jpg: von jeder Person eine, von Hand geschrieben",
@@ -861,17 +921,17 @@ const KARTEN = {
   "bestanden": [
    "Das Video ist ungeschnitten, alle sind im Bild, jede Person spricht mindestens eine Minute.",
    "Jede Rolle vertritt ihre Position mit echten Argumenten und mindestens einer Zahl.",
-   "Die Moderation bringt mindestens zwei Faktenchecks.",
+   "Die Moderation bringt zwei Faktenchecks mit je einer Zahl aus dem Faktenblatt.",
    "Die Frage «Wer verursacht, wer leidet, wer bezahlt?» wird erkennbar beantwortet, auch mit Bezug auf Anpassung: Wer bezahlt den Schutz der Betroffenen?",
-   "Zwei Quellen pro Rolle, eine davon von der Gegenseite, und zwei unabhängige Quellen der Moderation.",
+   "Zwei Quellen pro Rolle, eine davon von der Gegenseite sowie zwei unabhängige Quellen der Moderation.",
    "Jede Person tritt am Schluss aus der Rolle."
-  ],
-  "spur": "Stichwortkarten von Hand"
+  ]
  },
  "Z1": {
   "titel": "Ausstellung «KEEP IT CO₂OL» in focusTerra",
   "ziel": "Du prüfst in der Ausstellung, ob Technik es uns erlaubt, weiter zu fliegen, Auto zu fahren und Fleisch zu essen, ohne das Klima weiter aufzuheizen.",
-  "rahmen": "5 Punkte · rund 1.5 Stunden mit Weg · allein oder zu zweit · focusTerra, ETH Zürich, Sonneggstrasse 5 · Eintritt frei · Montag bis Freitag 9 bis 17 Uhr, Sonntag 10 bis 16 Uhr, samstags und an Feiertagen geschlossen",
+  "rahmen": "5 Punkte · rund 1.5 Stunden mit Weg · allein oder zu zweit · Ausstellung in focusTerra, Eintritt frei",
+  "punkte": 5,
   "abgabe": [
    "…_Fotos.pdf: mindestens drei Fotos, auf zweien davon bist du vor einer Lösung zu sehen",
    "…_Notizen.pdf: Vermutung und Tabelle",
@@ -879,7 +939,7 @@ const KARTEN = {
    "bei KI-Nutzung: …_KI.pdf"
   ],
   "bestanden": [
-   "Die Vermutung ist aufgeschrieben.",
+   "Die Vermutung von vor dem Besuch ist aufgeschrieben.",
    "Zwei Lösungen aus der Ausstellung, jede mit einem Foto, auf dem du zu sehen bist.",
    "Zu jeder Lösung stehen das Versprechen, eine Zahl mit Einheit und ein Haken.",
    "Die Sprachnachricht nimmt die Vermutung wieder auf und erklärt mindestens einen Mechanismus, zum Beispiel den Strombedarf, CO₂ aus der Luft oder Methan.",
@@ -889,27 +949,29 @@ const KARTEN = {
  },
  "Z2": {
   "titel": "Klimafreundlich kochen",
-  "ziel": "Du kochst für deine Familie oder deine Mitbewohner:innen ein Menü, das deutlich weniger Treibhausgase verursacht als ein übliches, und rechnest nach, wo der Unterschied herkommt.",
-  "rahmen": "5 Punkte · rund 1.5 Stunden plus Essen · allein oder zu zweit · für mindestens drei Personen · Werkzeug: Tabelle «Treibhausgase pro Kilogramm Lebensmittel» von Our World in Data, https://ourworldindata.org/environmental-impacts-of-food",
+  "ziel": "Du kochst für deine Familie, deine Freund:innen oder deine Mitbewohner:innen ein Menü, das deutlich weniger Treibhausgase verursacht als ein übliches und rechnest nach, wo der Unterschied herkommt.",
+  "rahmen": "5 Punkte · rund 1.5 Stunden plus Essen · allein oder zu zweit · Tabelle «Treibhausgase pro Kilogramm Lebensmittel» von Our World in Data",
+  "punkte": 5,
   "abgabe": [
-   "…_Rechnung.pdf: beide Menüs als Tabelle (Zutat, Menge, Wert aus der Tabelle, Ergebnis), Total pro Person, Einsparung in Prozent",
+   "…_Rechnung.pdf: beide Menüs als Tabelle (Zutat, Menge, Wert von Our World in Data, Ergebnis), Total pro Person, Einsparung in Prozent",
    "…_Fotos.pdf: Zutaten, du beim Kochen, gedeckter Tisch",
    "…_Sprachnachricht.m4a",
    "bei KI-Nutzung: …_KI.pdf"
   ],
   "bestanden": [
-   "Beide Menüs sind vollständig gerechnet, mit Mengen und Werten aus der Tabelle.",
+   "Beide Menüs sind vollständig gerechnet, mit Mengen und Werten von Our World in Data.",
    "Die Rechnung stimmt, die Einsparung beträgt mindestens 30 Prozent.",
    "Drei Fotos, auf einem bist du beim Kochen zu sehen.",
-   "Die Sprachnachricht nennt den grössten Hebel und erklärt den Mechanismus, zum Beispiel Methan aus dem Magen von Wiederkäuern oder Futter und Fläche.",
-   "Die Reaktion der Familie und eine eigene Folgerung sind vorhanden.",
+   "Die Sprachnachricht nennt die Zutat, die am meisten Treibhausgase verursacht und erklärt, warum das so ist, zum Beispiel durch Methan aus dem Magen von Wiederkäuern oder durch Futter und Fläche.",
+   "Die Reaktion der Gäste und eine eigene Folgerung sind vorhanden.",
    "Frei gesprochen, 2 bis 3 Minuten."
   ]
  },
  "Z3": {
   "titel": "Brettspiel «E-Mission»",
   "ziel": "Ihr spielt gemeinsam die weltweite Klimapolitik durch und erlebt, warum es schwierig ist, Emissionen zu senken, wenn Länder unterschiedlich viel beigetragen haben und unterschiedlich viel tragen können.",
-  "rahmen": "10 Punkte · rund 3 Stunden für Regeln und Partie · 2 bis 4 Personen · Material: Brettspiel «E-Mission», bei der Lehrperson ausleihen. Es gibt zwei Exemplare, reserviere früh.",
+  "rahmen": "10 Punkte · rund 3 Stunden für Regeln und Partie · 2 bis 4 Personen · Brettspiel «E-Mission»",
+  "punkte": 10,
   "abgabe": [
    "…_Timelapse.mp4: einmal pro Gruppe, mit allen Nachnamen",
    "…_Endstand.jpg: einmal pro Gruppe",
@@ -924,60 +986,6 @@ const KARTEN = {
    "Eine persönliche Folgerung ist vorhanden.",
    "Frei gesprochen, 2 bis 3 Minuten."
   ]
- },
- "T1S1": {
-  "titel": "Welt 2100 im Simulator",
-  "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach und prüfst, was ihre Geschichte behauptet.",
-  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Werkzeug: En-ROADS, https://en-roads.climateinteractive.org, Sprache im Menü oben links auf Deutsch stellen",
-  "abgabe": [
-   "…_Szenario.pdf: ein einziges PDF mit allen Teilen",
-   "darin: Übersetzungstabelle, Temperatur 2100, Link, Screenshots der Regler, der zwei Grafiken und der Temperatur, falscher Satz mit Beleg",
-   "dazu: neuer Absatz, korrigierter Satz, verworfene Regler, Screenshots und Link des neuen Szenarios",
-   "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
-  ],
-  "bestanden": [
-   "Jede Entscheidung der Geschichte ist einem passenden Regler zugeordnet.",
-   "Link, Screenshots und Temperatur passen zusammen.",
-   "Der falsche Satz ist gefunden und mit Zahl oder Screenshot belegt.",
-   "Eine oder zwei Änderungen, der Absatz passt dazu und hat 150 bis 200 Wörter, der falsche Satz ist korrigiert."
-  ],
-  "spur": "Screenshots und Links beider Szenarien"
- },
- "T2S1": {
-  "titel": "Welt 2100 im Simulator",
-  "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach und prüfst, was ihre Geschichte behauptet.",
-  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Werkzeug: En-ROADS, https://en-roads.climateinteractive.org, Sprache im Menü oben links auf Deutsch stellen",
-  "abgabe": [
-   "…_Szenario.pdf: ein einziges PDF mit allen Teilen",
-   "darin: Übersetzungstabelle, Temperatur 2100, Link, Screenshots der Regler, der zwei Grafiken und der Temperatur, falscher Satz mit Beleg",
-   "dazu: Hebeltest mit der Temperatur nach jedem Schritt, Rangfolge und Erklärungen",
-   "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
-  ],
-  "bestanden": [
-   "Jede Entscheidung der Geschichte ist einem passenden Regler zugeordnet.",
-   "Link, Screenshots und Temperatur passen zusammen.",
-   "Der falsche Satz ist gefunden und mit Zahl oder Screenshot belegt.",
-   "Hebeltabelle vollständig, der Mechanismus der stärksten und der schwächsten Entscheidung korrekt."
-  ],
-  "spur": "Screenshots, Link, Temperatur nach jedem Schritt"
- },
- "T3S1": {
-  "titel": "Welt 2100 im Simulator",
-  "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach und prüfst, was ihre Geschichte behauptet.",
-  "rahmen": "5 Punkte · 60 bis 90 Minuten · zu zweit · Werkzeug: En-ROADS, https://en-roads.climateinteractive.org, Sprache im Menü oben links auf Deutsch stellen",
-  "abgabe": [
-   "…_Szenario.pdf: ein einziges PDF mit allen Teilen",
-   "darin: Übersetzungstabelle, Temperatur 2100, Link, Screenshots der Regler, der zwei Grafiken und der Temperatur, falscher Satz mit Beleg",
-   "dazu: alles von beiden Geschichten, Vergleich, Protokoll, Screenshots und Link des gemeinsamen Szenarios",
-   "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
-  ],
-  "bestanden": [
-   "Jede Entscheidung der Geschichte ist einem passenden Regler zugeordnet.",
-   "Link, Screenshots und Temperatur passen zusammen.",
-   "Der falsche Satz ist gefunden und mit Zahl oder Screenshot belegt.",
-   "Vergleich mit Zahlen, mindestens vier Vorschläge mit Begründung im Protokoll, höchstens vier Änderungen."
-  ],
-  "spur": "Screenshots, Links, Verhandlungsprotokoll"
  }
 };
 /* ======================================== */
@@ -1006,8 +1014,8 @@ const VORLAUF = {
   T3S1:"Zu zweit: Partner:in plant dieselbe Woche. Geschichten bei der Lehrperson holen.",
   T1S2:"Interviewperson ausserhalb der Klasse spätestens eine Woche vorher anfragen.",
   T1S3:"Zeitzeug:in ein bis zwei Wochen vorher anfragen, Ort in der Nähe wählen.",
-  T2S2:"Material aus dem Klimakoffer bei der Lehrperson abholen, Termin früh abmachen.",
-  T2S3:"Los (Station und Indikator) bei der Lehrperson holen, Daten-Anleitung im OneNote lesen.",
+  T2S2:"Material aus dem Klimakoffer bei der Lehrperson abholen, Termin früh abmachen. Der Strahler braucht rund 25 Minuten zum Aufwärmen.",
+  T2S3:"Los (Station und Indikator) bei der Lehrperson holen. Excel-Vorlage und Anleitung liegen im Abgabeordner.",
   T3S2:"Zu zweit: Partner:in plant dieselbe Woche. Ein Problem wählen, das sich in dieser Jahreszeit belegen lässt. Vorlage im Abgabeordner.",
   T3S3:"Zu viert, notfalls zu dritt: alle planen dieselbe Woche, gemeinsamen Termin für die Aufnahme abmachen. Faktenblatt bei der Lehrperson.",
   Z1:"Samstags und an Feiertagen geschlossen. Weg rechnen.",
@@ -1021,18 +1029,20 @@ function dparse(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,
 function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function fmt(d){return d.getDate()+"."+(d.getMonth()+1)+"."}
-const WEEKS=[]; (function(){let mon=dparse(CONFIG.startwoche);const fer=new Set(CONFIG.ferienWochen);let n=0;while(n<=CONFIG.wochen+1){if(!fer.has(iso(mon))){WEEKS.push(mon);n++}mon=addDays(mon,7)}})();
-function weekLabel(w){return w===0?"Start":"W"+w}
+/* WEEKS[w] ist der Montag von Woche w, WEEKS[0] die Woche davor (nicht gebraucht) */
+const WEEKS=[addDays(dparse(CONFIG.startwoche),-7)]; (function(){let mon=dparse(CONFIG.startwoche);const fer=new Set(CONFIG.ferienWochen);let n=1;while(n<=CONFIG.wochen+1){if(!fer.has(iso(mon))){WEEKS.push(mon);n++}mon=addDays(mon,7)}})();
+function weekLabel(w){return "W"+w}
+const COLS=[]; for(let w=1;w<=CONFIG.wochen;w++) COLS.push(w);
 function weekRange(w){const m=WEEKS[w];return fmt(m)+" bis "+fmt(addDays(m,6))}
-const LESSONS=[]; for(let w=1;w<=CONFIG.bmLetzteWoche;w++) CONFIG.lektionen.forEach((l,i)=>{const d=addDays(WEEKS[w],l.tag-1);LESSONS.push({key:w+"-"+i,w,date:d,von:l.von,bis:l.bis,kurz:DAYS[d.getDay()]+" "+fmt(d),label:"W"+w+" · "+DAYS[d.getDay()]+" "+fmt(d)+" "+l.von})});
+const LESSONS=[]; for(let w=CONFIG.ersteWoche;w<=CONFIG.bmLetzteWoche;w++) CONFIG.lektionen.forEach((l,i)=>{const d=addDays(WEEKS[w],l.tag-1);LESSONS.push({key:w+"-"+i,w,date:d,von:l.von,bis:l.bis,kurz:DAYS[d.getDay()]+" "+fmt(d),label:"W"+w+" · "+DAYS[d.getDay()]+" "+fmt(d)+" "+l.von})});
 function lessonOf(k){return LESSONS.find(l=>l.key===k)}
 function lpos(k){return LESSONS.findIndex(l=>l.key===k)}
 
 /* ===== Zustand ===== */
 const LEER=()=>({name:"",klasse:"",ziel:"4.5",bm:{BM1:"",BM2:"",BM3:""},w:{},plan:{}});
 let S=LEER(), SEL=null, FLASH="";
-function load(){try{const x=JSON.parse(localStorage.getItem("kkn402-plan-v4")||"null");if(x)S=Object.assign(LEER(),x)}catch(e){}}
-function save(){try{localStorage.setItem("kkn402-plan-v4",JSON.stringify(S))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem("kkn402-plan-v7")||"null");if(x)S=Object.assign(LEER(),x)}catch(e){}}
+function save(){try{localStorage.setItem("kkn402-plan-v7",JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function hrs(h){return (Math.round(h*10)/10).toString()+" h"}
 function note(p){return Math.min(6,Math.round((1+p/20)*4)/4)}
@@ -1092,7 +1102,7 @@ function select(id){SEL=id; FLASH=""; renderPanel(); markSel()}
 function cardBm(b){
   const planned=!!S.bm[b.id];
   let chips="";
-  for(let w=1;w<=CONFIG.bmLetzteWoche;w++){
+  for(let w=CONFIG.ersteWoche;w<=CONFIG.bmLetzteWoche;w++){
     chips+=`<div class="lcol"><div class="lw">W${w}</div>`+LESSONS.filter(l=>l.w===w).map(l=>{const on=S.bm[b.id]===l.key, why=on?"":whyBm(b.id,l.key);
       return `<button class="wk ${on?"on":why?"off":""}" title="${esc(on?"Nochmals klicken zum Entfernen":why||l.label+" Uhr")}" onclick="event.stopPropagation();pickBm('${b.id}','${l.key}')">${DAYS[l.date.getDay()]}<br>${fmt(l.date)}</button>`}).join("")+`</div>`}
   return `<div class="card g-bm ${planned?"planned":""}" data-id="${b.id}" onclick="select('${b.id}')"><span class="stripe"></span>
@@ -1103,11 +1113,11 @@ function cardBm(b){
 function cardM(m){
   const planned=!!S.w[m.id], g=m.id[0]==="T"?m.t:"z";
   let anyOk=false; const ch=[];
-  for(let w=1;w<=CONFIG.wochen;w++){const on=S.w[m.id]===w, why=on?"":whyM(m.id,w); if(!why) anyOk=true;
+  for(let w=CONFIG.ersteWoche;w<=CONFIG.wochen;w++){const on=S.w[m.id]===w, why=on?"":whyM(m.id,w); if(!why) anyOk=true;
     ch.push(`<button class="wk ${on?"on":why?"off":""}" title="${esc(on?"Nochmals klicken zum Entfernen":why||("Abgabe "+weekRange(w)))}" onclick="event.stopPropagation();pickW('${m.id}',${w})">W${w}</button>`)}
   const locked=!planned&&!anyOk;
   let why="";
-  if(locked){why=whyM(m.id,CONFIG.wochen)||whyM(m.id,1)}
+  if(locked){why=whyM(m.id,CONFIG.wochen)||whyM(m.id,CONFIG.ersteWoche)}
   const tr=m.id[0]==="T"?` · ${TRACK[m.t][0]}`:"";
   return `<div class="card g-${g} ${planned?"planned":""} ${locked?"locked":""}" data-id="${m.id}" data-track="${esc(tr)}" onclick="select('${m.id}')"><span class="stripe"></span>
     <div class="hd"><span class="id">${m.id}${m.id[0]==="T"?" · Stufe "+m.s:" · Zusatz"}</span><span class="pts">${m.p} P.</span></div>
@@ -1122,7 +1132,7 @@ function render(){
   document.getElementById("f-ziel").innerHTML=[4,4.5,5,5.5,6].map(n=>`<option value="${n}" ${String(S.ziel)===String(n)?"selected":""}>${noteTxt(n)} (${(n-1)*20} Punkte)</option>`).join("");
   document.getElementById("p-ziel").textContent=noteTxt(Number(S.ziel));
   document.getElementById("f-stand").textContent="Stand "+new Date().toLocaleDateString("de-CH");
-  if(CONFIG.provisorisch) document.getElementById("cfgnote").innerHTML=`<div class="callout warn screen-only"><div class="ic">!</div><div>Entwurf: Daten und Lektionen sind noch Platzhalter (Startwoche ab ${fmt(WEEKS[0])}).</div></div>`;
+  if(CONFIG.provisorisch) document.getElementById("cfgnote").innerHTML=`<div class="callout warn screen-only"><div class="ic">!</div><div>Entwurf: Daten und Lektionen sind noch Platzhalter (Woche 1 ab ${fmt(WEEKS[1])}).</div></div>`;
 
   document.getElementById("g-bm").innerHTML=BM.map(cardBm).join("");
   let mx=`<div></div>`+[1,2,3].map(t=>`<div class="colhead grain h-${t}"><h3>Track ${t} · ${TRACK[t][0]}</h3><div class="s">${TRACK[t][1]}</div></div>`).join("");
@@ -1159,7 +1169,7 @@ function renderPanel(){
     ${k.ziel?`<p style="margin:0 0 8px">${esc(k.ziel)}</p>`:""}
     <div class="row"><b>Rahmen:</b> ${esc(k.rahmen)}</div>
     <div class="row"><b>Geplant:</b> ${S.w[m.id]?"Abgabe in Woche "+S.w[m.id]+" ("+weekRange(S.w[m.id])+"), Ordner «"+m.ordner+"»":"noch nicht"}</div>
-    ${k.spur?`<div class="row"><b>Eigene Spur:</b> ${esc(k.spur)}</div>`:""}
+    
     ${m.id[0]==="T"?`<div class="row"><b>Nachfrage:</b> ${esc(nachfrage(m,S.w[m.id]))}</div>`:""}
     ${VORLAUF[m.id]?`<div class="row"><b>Vorlauf:</b> ${esc(VORLAUF[m.id])}</div>`:""}
     <div class="lbl" style="margin-top:12px">Bestanden, wenn alles erfüllt ist</div><ul>${k.bestanden.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul>
@@ -1177,24 +1187,37 @@ function nachfrage(m,w){
 
 /* ===== Rechnen ===== */
 function chosen(){return VT.concat(ZS).filter(m=>S.w[m.id]).map(m=>Object.assign({},m,{w:S.w[m.id]}))}
+/* Zeitrechnung: Die Arbeit an den Basismodulen füllt die Lektionen von Woche 1 an, der Reihe nach bis zum Test.
+   Ausserhalb der Lektionen zählt nur, was bis zum Test oder zur Abgabe nicht in die Lektionen passt. */
+function zeitplan(){
+  const W=CONFIG.wochen, nL=CONFIG.lektionen.length, LM=CONFIG.lektionMinuten/60;
+  const frei=[], testZ=Array(W+1).fill(0), aus=Array(W+1).fill(0), planZ=Array(W+1).fill(0), bmZ=Array(W+1).fill(0), modZ=Array(W+1).fill(0);
+  for(let w=0;w<=W;w++){frei.push([]); if(w===0) continue; const n=w===1?CONFIG.lektionenStartwoche:nL; for(let i=0;i<nL;i++){const arbeit=i>=nL-n; frei[w].push(arbeit?LM:0); if(!arbeit) planZ[w]+=LM}}
+  const ziel={};
+  BM.forEach(b=>{const l=lessonOf(S.bm[b.id]); if(l){const i=LESSONS.filter(x=>x.w===l.w).findIndex(x=>x.key===l.key); ziel[b.id]=[l.w,i]; frei[l.w][i]=Math.max(0,frei[l.w][i]-b.test/60); testZ[l.w]+=b.test/60} else ziel[b.id]=[CONFIG.bmLetzteWoche,nL]});
+  const lek=frei.map(f=>f.reduce((a,b)=>a+b,0));
+  let p=0,h=0; const ch=chosen(), auf=[];
+  BM.forEach((b,k)=>{p+=b.p;h+=b.h; auf.push({h:b.h,von:1,dw:ziel[b.id][0],di:ziel[b.id][1],k})});
+  ch.forEach((m,k)=>{p+=m.p;h+=m.h; auf.push({h:m.h,von:m.w,dw:m.w,di:nL,k:10+k,modul:true})});
+  /* was zuerst fällig ist, bekommt die Lektionszeit zuerst */
+  auf.sort((a,b)=>a.dw-b.dw||a.di-b.di||a.k-b.k);
+  auf.forEach(a=>{let rest=a.h*CONFIG.puffer;
+    for(let w=a.von;w<=a.dw&&rest>1e-9;w++) for(let i=0;i<nL&&rest>1e-9;i++){ if(w===a.dw&&i>=a.di) break; const t=Math.min(rest,frei[w][i]); frei[w][i]-=t; rest-=t; (a.modul?modZ:bmZ)[w]+=t }
+    if(rest>1e-9) aus[!a.modul&&a.di===0&&a.dw>1?a.dw-1:a.dw]+=rest});
+  const offen=frei.map(f=>f.reduce((a,b)=>a+b,0));
+  return {p,h,ch,lek,testZ,aus,planZ,bmZ,modZ,offen};
+}
 function calc(){
-  let p=0,h=0;const wk=Array(CONFIG.wochen+1).fill(0);
-  let von=0;
-  BM.forEach(b=>{p+=b.p;h+=b.h;const l=lessonOf(S.bm[b.id]);const bis=l?l.w:CONFIG.bmLetzteWoche;const a=Math.min(von,bis);for(let x=a;x<=bis;x++)wk[x]+=b.h/(bis-a+1);if(l)von=l.w});
-  const ch=chosen(); ch.forEach(m=>{p+=m.p;h+=m.h;wk[m.w]+=m.h});
-  const lek=wk.map((_,w)=>{const n=w===0?CONFIG.lektionenStartwoche:CONFIG.lektionen.length;const tests=BM.filter(b=>{const l=lessonOf(S.bm[b.id]);return l&&l.w===w}).reduce((a,b)=>a+b.test,0);return Math.max(0,(n*CONFIG.lektionMinuten-tests)/60)});
-  const bedarf=wk.map(x=>x*CONFIG.puffer);
-  /* Lektionszeit gilt nur in ihrer Woche, Rest verfällt */
-  const aus=bedarf.map((x,w)=>Math.max(0,x-lek[w]));
-  const testZ=wk.map((_,w)=>BM.filter(b=>{const l=lessonOf(S.bm[b.id]);return l&&l.w===w}).reduce((a,b)=>a+b.test,0)/60);
+  const {p,h,ch,lek,testZ,aus,planZ,bmZ,modZ,offen}=zeitplan();
   const ausTotal=aus.reduce((a,b)=>a+b,0); AUS=aus;
-  const inUse=bedarf.map((x,w)=>x-aus[w]);
-  const mx=Math.max(1,...lek.map((x,w)=>x+testZ[w]+aus[w]));
+  const tot=lek.map((x,w)=>planZ[w]+testZ[w]+bmZ[w]+modZ[w]+offen[w]+aus[w]);
+  const mx=Math.max(1,...tot);
+  const stk=(w,c,x,txt)=>x>1e-9?`<i class="${c}" style="height:${x/Math.max(.001,tot[w])*100}%">${txt||""}</i>`:"";
   document.getElementById("ptime").innerHTML=`<div class="tbox"><div class="lbl">Zeitaufwand (Richtwerte)</div>
     <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><div><span class="big">${hrs(h*CONFIG.puffer)}</span> <span class="lbl">total</span></div><div><span class="big" style="color:#b8601a">${hrs(ausTotal)}</span> <span class="lbl">ausserhalb</span></div></div>
-    <div class="tbars">${bedarf.map((x,w)=>`<div class="b" title="${weekLabel(w)}: ${hrs(lek[w])} Arbeitszeit in Lektionen${testZ[w]?", "+hrs(testZ[w])+" Test":""}, ${hrs(aus[w])} ausserhalb"><div class="stk" style="height:${(lek[w]+testZ[w]+aus[w])/mx*100}%"><i class="in" style="height:${lek[w]/Math.max(.001,lek[w]+testZ[w]+aus[w])*100}%"></i><i class="tst" style="height:${testZ[w]/Math.max(.001,lek[w]+testZ[w]+aus[w])*100}%"></i><i class="out ${aus[w]>CONFIG.vieleStunden?"hot":""}" style="height:${aus[w]/Math.max(.001,lek[w]+testZ[w]+aus[w])*100}%"></i></div></div>`).join("")}</div>
-    <div class="tlab">${bedarf.map((x,w)=>`<span>${weekLabel(w)}</span>`).join("")}</div>
-    <div class="leg"><span><i style="background:#d6e1ec"></i>Lektionen</span><span><i style="background:#bdbbb5"></i>Test</span><span><i style="background:#f6dcc0"></i>ausserhalb</span></div><div style="font-size:12.5px;color:var(--muted);margin-top:8px">Lektionen: 2 × 45 Minuten pro Woche, in der Startwoche eine. Ein Test braucht davon 15 bis 20 Minuten. Lektionszeit, die du nicht nutzt, verfällt.<br>Richtwerte. Plan Reserve ein: Die meisten brauchen länger, als sie denken.</div></div>`;
+    <div class="tbars">${COLS.map(w=>`<div class="b" title="${weekLabel(w)}: ${[[planZ[w],"Planung"],[testZ[w],"Test"],[bmZ[w]+modZ[w],"Arbeit in Lektionen"],[offen[w],"Lektionszeit frei"],[aus[w],"ausserhalb"]].filter(x=>x[0]>1e-9).map(x=>hrs(x[0])+" "+x[1]).join(", ")}"><div class="stk" style="height:${tot[w]/mx*100}%">${stk(w,"pln",planZ[w],"Planung")+stk(w,"tst",testZ[w])+stk(w,"bmz",bmZ[w]+modZ[w])+stk(w,"in",offen[w])+stk(w,"out "+(aus[w]>CONFIG.vieleStunden?"hot":""),aus[w])}</div></div>`).join("")}</div>
+    <div class="tlab">${COLS.map(w=>`<span>${weekLabel(w)}</span>`).join("")}</div>
+    <div class="leg"><span><i style="background:#b3b1ab"></i>Test</span><span><i style="background:#cccac4"></i>Arbeit in Lektionen</span><span><i style="background:#d6e1ec"></i>Lektion frei</span><span><i style="background:#f6dcc0"></i>ausserhalb</span></div><div style="font-size:12.5px;color:var(--muted);margin-top:8px">Lektionen: 2 × 45 Minuten pro Woche, auch in den Startwochen. Die erste Lektion von Woche 1 ist für die Planung. Ein Test braucht 15 bis 20 Minuten. Grau ist die Lektionszeit, die dein Plan für Basismodule, Vertiefungen und Zusatzmodule schon belegt. Der Planer rechnet damit, dass du von Woche 1 an in den Lektionen an den Basismodulen arbeitest. Als «ausserhalb» zählt nur, was bis zum Test oder zur Abgabe nicht in die Lektionen passt.<br>Richtwerte. Plan Reserve ein: Die meisten brauchen länger, als sie denken.</div></div>`;
   const vts=ch.filter(m=>m.id[0]==="T");
   const worst=p-5-(vts.length?Math.max(...vts.map(m=>m.p))/2:0);
   const need=(Number(S.ziel)-1)*20;
@@ -1217,17 +1240,17 @@ function calc(){
     if(m.t===3) W.push(["warn",`${m.id} ist Teamarbeit: Alle im Team planen dieselbe Woche.`]);
   });
   if(S.w.Z3) W.push(["warn","Z3 E-Mission früh reservieren, es gibt nur zwei Exemplare."]);
-  aus.forEach((x,i)=>{if(x>CONFIG.vieleStunden)W.push(["warn",`Woche ${i}: ${hrs(x)} ausserhalb der Lektionen.`])});
+  aus.forEach((x,i)=>{if(i>0&&x>CONFIG.vieleStunden)W.push(["warn",`Woche ${i}: ${hrs(x)} ausserhalb der Lektionen.`])});
   WARN=W;
   document.getElementById("m-all").innerHTML=W.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 10px;margin-top:8px">`+W.map(m=>`<div class="callout ${m[0]}"><div class="ic">i</div><div>${m[1]}</div></div>`).join("")+`</div>`:"";
 
-  const cols=[...Array(CONFIG.wochen+1).keys()];
+  const cols=COLS;
   let t=`<div class="rl"></div>`+cols.map(w=>`<div class="hd"><b>${weekLabel(w)}</b><br>${weekRange(w)}</div>`).join("");
-  t+=`<div class="rl">Basismodule</div>`+cols.map(w=>w===0?`<div><span class="chip c-bm">Planung, Einlesen</span></div>`:`<div data-drop="bm" data-w="${w}">${BM.filter(b=>{const l=lessonOf(S.bm[b.id]);return l&&l.w===w}).map(b=>`<span class="chip c-bm drag" draggable="true" data-drag="${b.id}">Test ${b.kurz} · ${lessonOf(S.bm[b.id]).kurz}</span>`).join("")}</div>`).join("");
+  t+=`<div class="rl">Basismodule</div>`+cols.map(w=>w<CONFIG.ersteWoche?`<div><span class="chip c-bm">${w===1?"Planung, BM I lesen":"Basismodule lesen"}</span><span class="chip c-chk">keine Tests, keine Abgaben</span></div>`:`<div data-drop="bm" data-w="${w}">${BM.filter(b=>{const l=lessonOf(S.bm[b.id]);return l&&l.w===w}).map(b=>`<span class="chip c-bm drag" draggable="true" data-drag="${b.id}">Test ${b.kurz} · ${lessonOf(S.bm[b.id]).kurz}</span>`).join("")}</div>`).join("");
   t+=`<div class="rl">Vertiefung</div>`+cols.map(w=>`<div data-drop="vt" data-w="${w}">${vts.filter(m=>m.w===w).map(m=>`<span class="chip c-${m.t} drag" draggable="true" data-drag="${m.id}">${m.id} · ${m.p} P.<br>${esc(m.titel)}</span>`).join("")}</div>`).join("");
   t+=`<div class="rl">Zusatz</div>`+cols.map(w=>`<div data-drop="zs" data-w="${w}">${ch.filter(m=>m.id[0]==="Z"&&m.w===w).map(m=>`<span class="chip c-z drag" draggable="true" data-drag="${m.id}">${m.id} · ${m.p} P.<br>${esc(m.titel)}</span>`).join("")}</div>`).join("");
   t+=`<div class="rl">Abschluss</div>`+cols.map(w=>`<div>${w===CONFIG.wochen?`<span class="chip c-chk">alles abgegeben, alle BM bestanden</span><span class="chip c-chk">Reflexion</span>`:""}</div>`).join("");
-  t+=`<div class="rl">In Lektionen</div>`+cols.map(w=>`<div>${lek[w]?hrs(lek[w]):""}</div>`).join("");
+  t+=`<div class="rl">In Lektionen</div>`+cols.map(w=>{const x=bmZ[w]+modZ[w];return `<div>${x>0.05?hrs(x):"0 h"}</div>`}).join("");
   t+=`<div class="rl">Ausserhalb</div>`+cols.map(w=>{const x=aus[w];return `<div class="${x>CONFIG.vieleStunden?"hot":""}">${x>0.05?hrs(x):"0 h"}</div>`}).join("");
   document.getElementById("timeline").innerHTML=t; wireDnD();
   const fc=document.getElementById("fin-card"); if(fc) fc.innerHTML=`<div class="fincard grain"><div><div class="lbl" style="color:rgba(255,255,255,.75)">Dein Plan</div><div class="finbig">${noteTxt(note(p))}</div><div class="finline">${p} Punkte · ${hrs(ausTotal)} ausserhalb der Lektionen</div><div class="finsmall">${ch.length} ${ch.length===1?"Modul":"Module"} zusätzlich zu den Basismodulen. Wenn etwas schiefgeht: Note ${noteTxt(note(worst))}.</div></div></div>`;
@@ -1239,7 +1262,7 @@ function calc(){
 /* ===== Ziehen in der Zeitleiste ===== */
 let DRAG=null;
 function dropWhy(id,w){
-  if(w<1) return "In der Startwoche gibt es keine Abgaben und Tests.";
+  if(w<CONFIG.ersteWoche) return "In den Startwochen gibt es keine Abgaben und Tests.";
   if(id.startsWith("BM")){
     if(w>CONFIG.bmLetzteWoche) return `Tests nur bis Woche ${CONFIG.bmLetzteWoche}.`;
     const ls=LESSONS.filter(l=>l.w===w); if(ls.some(l=>l.key===S.bm[id])) return "";
@@ -1273,8 +1296,8 @@ function items(){
 
 /* ===== Schritte ===== */
 const RULES={
-  bm:`<li>Du schreibst die Tests in der Reihenfolge I, II, III. Wann, entscheidest du.</li><li>Bis Ende Woche ${CONFIG.bmBestandenWoche} sind alle drei bestanden. Was dann noch fehlt, holst du in der Freizeit nach, bis es bestanden ist.</li><li>Du bestehst mit mindestens 80 Prozent korrekten Antworten. Volle Punkte nur im ersten Versuch, jeder weitere Versuch minus 5. Wiederholen kannst du frühestens in der nächsten Lektion.</li>`,
-  vt:`<li>Höchstens ${CONFIG.maxVertiefungen} Vertiefungen, im Abstand von mindestens ${CONFIG.vtAbstand} Wochen.</li><li>Die nächste Stufe eines Tracks darfst du beginnen, sobald du die vorherige abgegeben hast. Wenn du den Track wechselst, beginnst du dort auf Stufe 1.</li><li>Deine Abgabe soll deine eigene Arbeit sein. Besteht der Verdacht, dass eine KI sie für dich gemacht hat, stellt dir die Lehrperson mündlich Fragen dazu, die du ebenfalls bestehen musst.</li><li>Ob du bestanden hast, erfährst du bis Ende der Woche nach der Abgabe. Wenn nicht, kannst du eine Woche lang einmal nachbessern, dann gibt es halbe Punkte.</li><li>Zu jeder Abgabe gehört ein Begleitblatt von einer halben Seite, auch ohne KI.</li>`,
+  bm:`<li>Die Wochen 1 und 2 sind Startwochen zum Planen und Lesen. Tests und Abgaben gibt es ab Woche ${CONFIG.ersteWoche}.</li><li>Du schreibst die Tests in der Reihenfolge I, II, III. Wann, entscheidest du.</li><li>Bis Ende Woche ${CONFIG.bmBestandenWoche} sind alle drei bestanden. Was dann noch fehlt, holst du in der Freizeit nach, bis es bestanden ist.</li><li>Du bestehst mit mindestens 80 Prozent korrekten Antworten. Volle Punkte nur im ersten Versuch, jeder weitere Versuch minus 5. Wiederholen kannst du frühestens in der nächsten Lektion.</li>`,
+  vt:`<li>Höchstens ${CONFIG.maxVertiefungen} Vertiefungen, im Abstand von mindestens ${CONFIG.vtAbstand} Wochen.</li><li>Die nächste Stufe eines Tracks darfst du beginnen, sobald du die vorherige abgegeben hast. Wenn du den Track wechselst, beginnst du dort auf Stufe 1.</li><li>Zu jeder Vertiefung gehört ein eigener Beleg, zum Beispiel ein Foto oder eine Aufnahme von dir.</li><li>Deine Abgabe soll deine eigene Arbeit sein. Besteht der Verdacht, dass eine KI sie für dich gemacht hat, stellt dir die Lehrperson mündlich Fragen dazu, die du ebenfalls bestehen musst.</li><li>Ob du bestanden hast, erfährst du bis Ende der Woche nach der Abgabe. Wenn nicht, kannst du eine Woche lang einmal nachbessern, dann gibt es halbe Punkte.</li><li>Zu jeder Abgabe gehört ein Begleitblatt von einer halben Seite, auch ohne KI.</li>`,
   zs:`<li>Höchstens ${CONFIG.maxZusatz} Zusatzmodule, nicht in derselben Woche.</li><li>Ein Zusatzmodul darf in der Woche einer Vertiefung liegen.</li>`
 };
 const STEPINFO=[
@@ -1294,7 +1317,7 @@ function stepBlock(n){
 }
 function goStep(n){
   if(n>2&&stepBlock(n)){STEP=2;showStep(stepBlock(n));window.scrollTo({top:0,behavior:"smooth"});return}
-  STEP=n; SEL=null; FLASH=""; try{localStorage.setItem("kkn402-step-v4",n)}catch(e){} showStep(""); renderPanel(); markSel(); window.scrollTo({top:0,behavior:"smooth"});
+  STEP=n; SEL=null; FLASH=""; try{localStorage.setItem("kkn402-step-v7",n)}catch(e){} showStep(""); renderPanel(); markSel(); window.scrollTo({top:0,behavior:"smooth"});
 }
 function showStep(err){
   document.querySelectorAll(".step").forEach(s=>s.classList.toggle("cur",Number(s.dataset.step)===STEP));
@@ -1363,7 +1386,7 @@ document.getElementById("f-name").oninput=e=>{S.name=e.target.value;save();calc(
 document.getElementById("f-klasse").oninput=e=>{S.klasse=e.target.value;save();calc()};
 document.getElementById("f-ziel").onchange=e=>{S.ziel=e.target.value;render()};
 load();
-try{STEP=Number(localStorage.getItem("kkn402-step-v4"))||1}catch(e){}
+try{STEP=Number(localStorage.getItem("kkn402-step-v7"))||1}catch(e){}
 /* alte Speicherstände: Wochen als Zahl */
 Object.keys(S.w).forEach(k=>S.w[k]=Number(S.w[k]));
 render(); showStep("");
