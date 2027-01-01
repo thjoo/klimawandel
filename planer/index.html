@@ -245,7 +245,7 @@ table.plan .dot{width:4px;align-self:stretch;border-radius:0;min-height:34px}
         <div class="pointrow">
           <div class="pbox g-bm"><span class="stripe"></span><div class="lbl">Basismodule · Pflicht</div><div class="big">55</div><div class="s">drei Tests im Unterricht, volle Punkte nur im ersten Versuch</div></div>
           <div class="pbox g-1"><span class="stripe"></span><div class="lbl">Vertiefungen · freiwillig</div><div class="big">bis 30</div><div class="s">höchstens drei, Stufe 1 / 2 / 3 = 5 / 10 / 15 Punkte</div></div>
-          <div class="pbox g-z"><span class="stripe"></span><div class="lbl">Zusatzmodule · freiwillig</div><div class="big">bis 15</div><div class="s">höchstens zwei, 5 oder 10 Punkte</div></div>
+          <div class="pbox g-z"><span class="stripe"></span><div class="lbl">Zusatzmodule · freiwillig</div><div class="big">bis 17.5</div><div class="s">höchstens zwei, 5, 7.5 oder 10 Punkte</div></div>
           <div class="pbox"><span class="stripe" style="background:var(--blue-tx)"></span><div class="lbl">Note</div><div class="big">P ÷ 20 + 1</div><div class="s">60 Punkte = 4, 80 = 5, 100 = 6</div></div>
         </div>
         <p class="sub" style="margin-top:14px">Überleg dir: Welche Note willst du, und wie viel Zeit hast du neben den anderen Fächern? Mehr Punkte heisst mehr Arbeit, meistens ausserhalb der Lektionen.</p>
@@ -262,7 +262,7 @@ table.plan .dot{width:4px;align-self:stretch;border-radius:0;min-height:34px}
 
     <section class="step screen-only" data-step="3">
       <div class="sechd"><h2>Vertiefungen</h2><span class="counter" id="cnt-vt"></span></div>
-      <p class="sub">Freiwillig. Höchstens 3, im Abstand von mindestens zwei Wochen. In jedem Track baut die nächste Stufe auf der vorherigen auf. Wenn du den Track wechselst, beginnst du dort auf Stufe 1. Klick auf die Woche, in der du abgibst. Ausgegraute Wochen sind nach den Spielregeln nicht möglich, fahr mit der Maus darüber für den Grund.</p>
+      <p class="sub">Freiwillig. Höchstens 3, nie zwei in derselben Woche. In jedem Track baut die nächste Stufe auf der vorherigen auf. Wenn du den Track wechselst, beginnst du dort auf Stufe 1. Klick auf die Woche, in der du abgibst. Ausgegraute Wochen sind nach den Spielregeln nicht möglich, fahr mit der Maus darüber für den Grund.</p>
       <div class="matrix" id="g-vt"></div>
       <div class="nav screen-only"></div>
     </section>
@@ -738,7 +738,7 @@ const CONFIG = {
   wochen: 8,                          // bis Ende dieser Woche ist alles abgeschlossen
   maxVertiefungen: 3, maxZusatz: 2,
   stufenAbstand: 2,                   // nächste Stufe frühestens so viele Wochen später
-  vtAbstand: 2,                       // Vertiefungen im Abstand von mindestens so vielen Wochen
+  vtAbstand: 1,                       // zwei Vertiefungen nie in derselben Woche
   puffer: 1,                          // 1 = mit den Richtwerten rechnen, ohne Aufschlag
   vieleStunden: 3,                    // ab so vielen Stunden ausserhalb der Lektionen pro Woche Warnung
   lektionMinuten: 45,                 // Länge einer Lektion
@@ -747,13 +747,13 @@ const CONFIG = {
 };
 const KARTEN = {
  "T1S1": {
-  "titel": "Welt 2100 im Simulator, Geschichte umschreiben",
-  "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach, prüfst, was ihre Geschichte behauptet und schreibst sie um.",
-  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Klimasimulator En-ROADS, Vorlage «S1 Szenario»",
+  "titel": "Welt 2100 im Simulator, Geschichte weiterschreiben",
+  "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach, prüfst, was ihre Geschichte behauptet und schreibst sie weiter.",
+  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Klimasimulator En-ROADS, Vorlage «T1-S1 Szenario»",
   "punkte": 5,
   "abgabe": [
    "…_Szenario.pdf: die ausgefüllte Vorlage mit Tabelle, Temperatur 2100, Link, Screenshot und falschem Satz mit Beleg",
-   "im selben PDF: neuer Absatz, korrigierter Satz, verworfene Regler, Screenshot und Link des neuen Szenarios",
+   "im selben PDF: verworfene Regler, Screenshot und Link des neuen Szenarios, deine Fortsetzung der Geschichte und der korrigierte Satz",
    "…_Begleitblatt.pdf, bei KI-Nutzung auch …_KI.pdf"
   ],
   "bestanden": [
@@ -761,7 +761,7 @@ const KARTEN = {
    "Link, Screenshot und Temperatur passen zusammen.",
    "Der falsche Satz ist gefunden und mit Zahl oder Screenshot belegt.",
    "Du hast einen oder zwei Regler zusätzlich verändert.",
-   "Der neue Absatz passt zu diesen Änderungen und hat 150 bis 200 Wörter.",
+   "Die Fortsetzung passt zu diesen Änderungen und hat 150 bis 200 Wörter.",
    "Der falsche Satz ist durch einen richtigen ersetzt."
   ]
  },
@@ -811,7 +811,7 @@ const KARTEN = {
  "T2S1": {
   "titel": "Welt 2100 im Simulator, Hebeltest",
   "ziel": "Du baust eine erfundene Welt aus dem Jahr 2100 im Klimasimulator nach, prüfst, was ihre Geschichte behauptet und misst, welche Entscheidung am meisten bewirkt.",
-  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Klimasimulator En-ROADS, Vorlage «S1 Szenario»",
+  "rahmen": "5 Punkte · 60 bis 75 Minuten · allein · Klimasimulator En-ROADS, Vorlage «T2-S1 Szenario»",
   "punkte": 5,
   "abgabe": [
    "…_Szenario.pdf: die ausgefüllte Vorlage mit Tabelle, Temperatur 2100, Link, Screenshot und falschem Satz mit Beleg",
@@ -870,7 +870,7 @@ const KARTEN = {
  "T3S1": {
   "titel": "Welt 2100 im Simulator, verhandeln",
   "ziel": "Ihr baut zwei erfundene Welten aus dem Jahr 2100 im Klimasimulator nach, prüft, was ihre Geschichten behaupten und verhandelt eine gemeinsame Welt.",
-  "rahmen": "5 Punkte · 60 bis 90 Minuten · zu zweit · Klimasimulator En-ROADS, Vorlagen «S1 Szenario» und «T3-S1 Protokoll»",
+  "rahmen": "5 Punkte · 60 bis 90 Minuten · zu zweit · Klimasimulator En-ROADS, Vorlagen «T3-S1 Szenario» und «T3-S1 Protokoll»",
   "punkte": 5,
   "abgabe": [
    "…_Szenario.pdf: beide ausgefüllten Vorlagen, je mit Tabelle, Temperatur 2100, Link, Screenshot und falschem Satz mit Beleg",
@@ -889,7 +889,7 @@ const KARTEN = {
  "T3S2": {
   "titel": "Problem vor Ort lösen",
   "ziel": "Ihr belegt ein Problem an eurer Schule oder in eurem Wohnort, das mit dem Klima zu tun hat und entwickelt drei Lösungen, die ihr auf Wirkung, Kosten und Umsetzbarkeit prüft.",
-  "rahmen": "10 Punkte · 90 bis 120 Minuten · zu zweit · Vorlage «T3-S2 Problem vor Ort» im Abgabeordner",
+  "rahmen": "10 Punkte · 90 bis 120 Minuten · zu zweit · Vorlage «T3-S2 Problem vor Ort» im Ordner «Vorlage»",
   "punkte": 10,
   "abgabe": [
    "…_Vorlage.pdf: die ausgefüllte Vorlage",
@@ -950,8 +950,8 @@ const KARTEN = {
  "Z2": {
   "titel": "Klimafreundlich kochen",
   "ziel": "Du kochst für deine Familie, deine Freund:innen oder deine Mitbewohner:innen ein Menü, das deutlich weniger Treibhausgase verursacht als ein übliches und rechnest nach, wo der Unterschied herkommt.",
-  "rahmen": "5 Punkte · rund 1.5 Stunden plus Essen · allein oder zu zweit · Tabelle «Treibhausgase pro Kilogramm Lebensmittel» von Our World in Data",
-  "punkte": 5,
+  "rahmen": "7.5 Punkte · rund 2 Stunden mit Kochen · allein oder zu zweit · Grafik «Treibhausgase pro Kilogramm Lebensmittel» von Our World in Data",
+  "punkte": 7.5,
   "abgabe": [
    "…_Rechnung.pdf: beide Menüs als Tabelle (Zutat, Menge, Wert von Our World in Data, Ergebnis), Total pro Person, Einsparung in Prozent",
    "…_Fotos.pdf: Zutaten, du beim Kochen, gedeckter Tisch",
@@ -1005,7 +1005,7 @@ const VT = [];
 }));
 const ZS = [
   {id:"Z1", titel:KARTEN.Z1.titel, p:5, h:1.5, ordner:"Z1"},
-  {id:"Z2", titel:KARTEN.Z2.titel, p:5, h:1.5, ordner:"Z2"},
+  {id:"Z2", titel:KARTEN.Z2.titel, p:7.5, h:2, ordner:"Z2"},
   {id:"Z3", titel:KARTEN.Z3.titel, p:10, h:3, ordner:"Z3"}
 ];
 const VORLAUF = {
@@ -1015,8 +1015,8 @@ const VORLAUF = {
   T1S2:"Interviewperson ausserhalb der Klasse spätestens eine Woche vorher anfragen.",
   T1S3:"Zeitzeug:in ein bis zwei Wochen vorher anfragen, Ort in der Nähe wählen.",
   T2S2:"Material aus dem Klimakoffer bei der Lehrperson abholen, Termin früh abmachen. Der Strahler braucht rund 25 Minuten zum Aufwärmen.",
-  T2S3:"Los (Station und Indikator) bei der Lehrperson holen. Excel-Vorlage und Anleitung liegen im Abgabeordner.",
-  T3S2:"Zu zweit: Partner:in plant dieselbe Woche. Ein Problem wählen, das sich in dieser Jahreszeit belegen lässt. Vorlage im Abgabeordner.",
+  T2S3:"Los (Station und Indikator) bei der Lehrperson holen. Excel-Vorlage und Anleitung liegen in Teams im Ordner «Vorlage».",
+  T3S2:"Zu zweit: Partner:in plant dieselbe Woche. Ein Problem wählen, das sich in dieser Jahreszeit belegen lässt. Die Vorlage liegt in Teams im Ordner «Vorlage».",
   T3S3:"Zu viert, notfalls zu dritt: alle planen dieselbe Woche, gemeinsamen Termin für die Aufnahme abmachen. Faktenblatt bei der Lehrperson.",
   Z1:"Samstags und an Feiertagen geschlossen. Weg rechnen.",
   Z2:"Einkauf und Kochabend mit der Familie abmachen, für mindestens drei Personen.",
@@ -1061,7 +1061,7 @@ function whyM(id,w){
   if(id[0]==="T"){
     const v=VT.find(x=>x.id===id), others=VT.filter(x=>x.id!==id&&S.w[x.id]);
     if(others.length>=CONFIG.maxVertiefungen) return `Du hast schon ${CONFIG.maxVertiefungen} Vertiefungen geplant.`;
-    const nah=others.find(x=>Math.abs(S.w[x.id]-w)<CONFIG.vtAbstand); if(nah) return `Zwischen zwei Vertiefungen liegen mindestens ${CONFIG.vtAbstand} Wochen (${nah.id} in Woche ${S.w[nah.id]}).`;
+    const nah=others.find(x=>Math.abs(S.w[x.id]-w)<CONFIG.vtAbstand); if(nah) return `Zwei Vertiefungen liegen nie in derselben Woche (${nah.id} in Woche ${S.w[nah.id]}).`;
     if(v.s>1){const pv=VT.find(x=>x.t===v.t&&x.s===v.s-1), pw=S.w[pv.id]||0;
       if(!pw) return `Zuerst ${pv.id} planen.`;
       if(w-pw<CONFIG.stufenAbstand) return `Frühestens ${CONFIG.stufenAbstand} Wochen nach ${pv.id} (Woche ${pw}).`}
@@ -1297,7 +1297,7 @@ function items(){
 /* ===== Schritte ===== */
 const RULES={
   bm:`<li>Die Wochen 1 und 2 sind Startwochen zum Planen und Lesen. Tests und Abgaben gibt es ab Woche ${CONFIG.ersteWoche}.</li><li>Du schreibst die Tests in der Reihenfolge I, II, III. Wann, entscheidest du.</li><li>Bis Ende Woche ${CONFIG.bmBestandenWoche} sind alle drei bestanden. Was dann noch fehlt, holst du in der Freizeit nach, bis es bestanden ist.</li><li>Du bestehst mit mindestens 80 Prozent korrekten Antworten. Volle Punkte nur im ersten Versuch, jeder weitere Versuch minus 5. Wiederholen kannst du frühestens in der nächsten Lektion.</li>`,
-  vt:`<li>Höchstens ${CONFIG.maxVertiefungen} Vertiefungen, im Abstand von mindestens ${CONFIG.vtAbstand} Wochen.</li><li>Die nächste Stufe eines Tracks darfst du beginnen, sobald du die vorherige abgegeben hast. Wenn du den Track wechselst, beginnst du dort auf Stufe 1.</li><li>Zu jeder Vertiefung gehört ein eigener Beleg, zum Beispiel ein Foto oder eine Aufnahme von dir.</li><li>Deine Abgabe soll deine eigene Arbeit sein. Besteht der Verdacht, dass eine KI sie für dich gemacht hat, stellt dir die Lehrperson mündlich Fragen dazu, die du ebenfalls bestehen musst.</li><li>Ob du bestanden hast, erfährst du bis Ende der Woche nach der Abgabe. Wenn nicht, kannst du eine Woche lang einmal nachbessern, dann gibt es halbe Punkte.</li><li>Zu jeder Abgabe gehört ein Begleitblatt von einer halben Seite, auch ohne KI.</li>`,
+  vt:`<li>Höchstens ${CONFIG.maxVertiefungen} Vertiefungen, nie zwei in derselben Woche.</li><li>Die nächste Stufe eines Tracks darfst du beginnen, sobald du die vorherige abgegeben hast. Wenn du den Track wechselst, beginnst du dort auf Stufe 1.</li><li>Zu jeder Vertiefung gehört ein eigener Beleg, zum Beispiel ein Foto oder eine Aufnahme von dir.</li><li>Deine Abgabe soll deine eigene Arbeit sein. Besteht der Verdacht, dass eine KI sie für dich gemacht hat, stellt dir die Lehrperson mündlich Fragen dazu, die du ebenfalls bestehen musst.</li><li>Ob du bestanden hast, erfährst du bis Ende der Woche nach der Abgabe. Wenn nicht, kannst du eine Woche lang einmal nachbessern, dann gibt es halbe Punkte.</li><li>Zu jeder Abgabe gehört ein Begleitblatt von einer halben Seite, auch ohne KI.</li>`,
   zs:`<li>Höchstens ${CONFIG.maxZusatz} Zusatzmodule, nicht in derselben Woche.</li><li>Ein Zusatzmodul darf in der Woche einer Vertiefung liegen.</li>`
 };
 const STEPINFO=[
