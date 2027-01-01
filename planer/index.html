@@ -737,7 +737,7 @@ const CONFIG = {
   bmReihenfolge: true,                // BM I vor II vor III
   wochen: 8,                          // bis Ende dieser Woche ist alles abgeschlossen
   maxVertiefungen: 3, maxZusatz: 2,
-  stufenAbstand: 2,                   // nächste Stufe frühestens so viele Wochen später
+  stufenAbstand: 1,                   // nächste Stufe frühestens in der Woche nach der vorherigen
   vtAbstand: 1,                       // zwei Vertiefungen nie in derselben Woche
   puffer: 1,                          // 1 = mit den Richtwerten rechnen, ohne Aufschlag
   vieleStunden: 3,                    // ab so vielen Stunden ausserhalb der Lektionen pro Woche Warnung
@@ -1064,7 +1064,7 @@ function whyM(id,w){
     const nah=others.find(x=>Math.abs(S.w[x.id]-w)<CONFIG.vtAbstand); if(nah) return `Zwei Vertiefungen liegen nie in derselben Woche (${nah.id} in Woche ${S.w[nah.id]}).`;
     if(v.s>1){const pv=VT.find(x=>x.t===v.t&&x.s===v.s-1), pw=S.w[pv.id]||0;
       if(!pw) return `Zuerst ${pv.id} planen.`;
-      if(w-pw<CONFIG.stufenAbstand) return `Frühestens ${CONFIG.stufenAbstand} Wochen nach ${pv.id} (Woche ${pw}).`}
+      if(w-pw<CONFIG.stufenAbstand) return `Frühestens in der Woche nach ${pv.id} (Woche ${pw}).`}
     if(v.s<3){const nx=VT.find(x=>x.t===v.t&&x.s===v.s+1), nw=S.w[nx.id]||0; if(nw&&nw-w<CONFIG.stufenAbstand) return `Muss vor ${nx.id} (Woche ${nw}) liegen.`}
     return "";
   }
