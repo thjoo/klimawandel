@@ -236,7 +236,7 @@ table.plan .dot{width:4px;align-self:stretch;border-radius:0;min-height:34px}
       <p class="sub screen-only">In dieser Einheit entscheidest du selbst, was du machst und wann. Diese Seite führt dich in sechs Schritten durch die Planung. Sie rechnet Punkte, Note und Zeit mit und lässt nichts zu, was die Spielregeln verbieten. Deine Eingaben bleiben nur in diesem Browser.</p>
       <div class="props">
         <label><span class="lbl">Name</span><input id="f-name" placeholder="Vorname Nachname" autocomplete="off"></label>
-        <label><span class="lbl">Klasse</span><input id="f-klasse" placeholder="4a" autocomplete="off" style="min-width:80px;width:90px"></label>
+        <label><span class="lbl">Klasse</span><input id="f-klasse" placeholder="4d" autocomplete="off" style="min-width:80px;width:90px"></label>
         <label><span class="lbl">Wunschnote</span><select id="f-ziel" class="screen-only"></select><span class="print-only" id="p-ziel"></span></label>
         <span class="lbl" id="f-stand"></span>
       </div>
@@ -723,12 +723,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <script>
 /* ===== Einstellungen der Lehrperson ===== */
 const CONFIG = {
-  provisorisch: true,                 // Hinweis oben anzeigen, solange die Daten nicht stimmen
-  startwoche: "2027-01-11",           // Montag von Woche 1
-  ferienWochen: [],                   // Montage von Ferienwochen dazwischen, z.B. ["2027-02-08","2027-02-15"]
+  hinweis: "Die Lektionszeiten ab 1. März sind noch provisorisch.", // Hinweis oben, "" = keiner
+  startwoche: "2027-01-18",           // Montag von Woche 1
+  ferienWochen: ["2027-02-08","2027-02-15","2027-02-22"], // Montage ohne Unterricht dazwischen: Sonderwoche, Sportferien
   lektionen: [                        // Lektionen pro Woche, in denen ein BM-Test möglich ist (1=Mo ... 5=Fr)
-    {tag: 2, von: "10:15", bis: "11:00"},
-    {tag: 5, von: "08:00", bis: "08:45"}
+    {tag: 1, von: "14:35", bis: "15:20"},
+    {tag: 3, von: "10:05", bis: "10:50"}
+  ],
+  neuerPlanAb: "2027-03-01",          // ab diesem Montag gilt lektionenNeu (gleich viele Lektionen pro Woche)
+  lektionenNeu: [
+    {tag: 2, von: "13:40", bis: "14:25"},
+    {tag: 2, von: "14:35", bis: "15:20"}
   ],
   abgabeTag: 7, abgabeZeit: "20:00",  // Abgabe der Woche: Sonntag 20 Uhr
   ersteWoche: 3,                      // Wochen davor sind Startwochen: keine Tests, keine Abgaben
@@ -1034,7 +1039,7 @@ const WEEKS=[addDays(dparse(CONFIG.startwoche),-7)]; (function(){let mon=dparse(
 function weekLabel(w){return "W"+w}
 const COLS=[]; for(let w=1;w<=CONFIG.wochen;w++) COLS.push(w);
 function weekRange(w){const m=WEEKS[w];return fmt(m)+" bis "+fmt(addDays(m,6))}
-const LESSONS=[]; for(let w=CONFIG.ersteWoche;w<=CONFIG.bmLetzteWoche;w++) CONFIG.lektionen.forEach((l,i)=>{const d=addDays(WEEKS[w],l.tag-1);LESSONS.push({key:w+"-"+i,w,date:d,von:l.von,bis:l.bis,kurz:DAYS[d.getDay()]+" "+fmt(d),label:"W"+w+" · "+DAYS[d.getDay()]+" "+fmt(d)+" "+l.von})});
+const LESSONS=[]; for(let w=CONFIG.ersteWoche;w<=CONFIG.bmLetzteWoche;w++) (iso(WEEKS[w])>=CONFIG.neuerPlanAb?CONFIG.lektionenNeu:CONFIG.lektionen).forEach((l,i)=>{const d=addDays(WEEKS[w],l.tag-1);LESSONS.push({key:w+"-"+i,w,date:d,von:l.von,bis:l.bis,kurz:DAYS[d.getDay()]+" "+fmt(d),label:"W"+w+" · "+DAYS[d.getDay()]+" "+fmt(d)+" "+l.von})});
 function lessonOf(k){return LESSONS.find(l=>l.key===k)}
 function lpos(k){return LESSONS.findIndex(l=>l.key===k)}
 
@@ -1104,7 +1109,7 @@ function cardBm(b){
   let chips="";
   for(let w=CONFIG.ersteWoche;w<=CONFIG.bmLetzteWoche;w++){
     chips+=`<div class="lcol"><div class="lw">W${w}</div>`+LESSONS.filter(l=>l.w===w).map(l=>{const on=S.bm[b.id]===l.key, why=on?"":whyBm(b.id,l.key);
-      return `<button class="wk ${on?"on":why?"off":""}" title="${esc(on?"Nochmals klicken zum Entfernen":why||l.label+" Uhr")}" onclick="event.stopPropagation();pickBm('${b.id}','${l.key}')">${DAYS[l.date.getDay()]}<br>${fmt(l.date)}</button>`}).join("")+`</div>`}
+      return `<button class="wk ${on?"on":why?"off":""}" title="${esc(on?"Nochmals klicken zum Entfernen":why||l.label+" Uhr")}" onclick="event.stopPropagation();pickBm('${b.id}','${l.key}')">${DAYS[l.date.getDay()]}<br>${fmt(l.date)}${LESSONS.some(x=>x!==l&&+x.date===+l.date)?"<br>"+l.von:""}</button>`}).join("")+`</div>`}
   return `<div class="card g-bm ${planned?"planned":""}" data-id="${b.id}" onclick="select('${b.id}')"><span class="stripe"></span>
     <div class="hd"><span class="id">${b.kurz} · Pflicht</span><span class="pts">${b.p} P.</span></div>
     <div class="ti">${esc(b.titel)}</div><div class="meta">${b.spanne} · allein</div>
@@ -1132,7 +1137,7 @@ function render(){
   document.getElementById("f-ziel").innerHTML=[4,4.5,5,5.5,6].map(n=>`<option value="${n}" ${String(S.ziel)===String(n)?"selected":""}>${noteTxt(n)} (${(n-1)*20} Punkte)</option>`).join("");
   document.getElementById("p-ziel").textContent=noteTxt(Number(S.ziel));
   document.getElementById("f-stand").textContent="Stand "+new Date().toLocaleDateString("de-CH");
-  if(CONFIG.provisorisch) document.getElementById("cfgnote").innerHTML=`<div class="callout warn screen-only"><div class="ic">!</div><div>Entwurf: Daten und Lektionen sind noch Platzhalter (Woche 1 ab ${fmt(WEEKS[1])}).</div></div>`;
+  if(CONFIG.hinweis) document.getElementById("cfgnote").innerHTML=`<div class="callout warn screen-only"><div class="ic">!</div><div>${CONFIG.hinweis}</div></div>`;
 
   document.getElementById("g-bm").innerHTML=BM.map(cardBm).join("");
   let mx=`<div></div>`+[1,2,3].map(t=>`<div class="colhead grain h-${t}"><h3>Track ${t} · ${TRACK[t][0]}</h3><div class="s">${TRACK[t][1]}</div></div>`).join("");
